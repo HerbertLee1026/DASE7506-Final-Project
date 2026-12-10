@@ -1,0 +1,7 @@
+{
+  "rng": "numpy.default_rng(20261210)",
+  "draw": "20 indices without replacement, in draw order, from the frozen order.json lists",
+  "label_systems": ["E0", "E6-384-42", "E2-0-42"],
+  "GSM8K_dev": [2168, 2366, 573, 6389, 6510, 1101, 1450, 5677, 1630, 2419, 5894, 2749, 7416, 4256, 1634, 4172, 4583, 1946, 274, 4025],
+  "SVAMP_new": ["chal-287", "chal-78", "chal-940", "chal-830", "chal-663", "chal-356", "chal-165", "chal-904", "chal-279", "chal-784", "chal-273", "chal-819", "chal-533", "chal-617", "chal-700", "chal-161", "chal-174", "chal-178", "chal-513", "chal-295"]
+}

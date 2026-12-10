@@ -1,0 +1,319 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[bookmarks=true]{hyperref}
+
+\ifdefined\pdfinfo
+\pdfinfo{
+   /Author ()
+   /Title  (Does On-Policy Distillation Improve Mathematical Reasoning or Fit Answer Format?)
+   /CreationDate ()
+   /Subject (DASE7506 final project)
+   /Keywords (on-policy distillation, mathematical reasoning, answer format, GSM8K, SVAMP)
+}
+\fi
+
+\begin{document}
+
+\title{Does On-Policy Distillation Improve Mathematical Reasoning or Fit Answer Format?}
+
+\author{}
+
+\maketitle
+
+\begin{abstract}
+When a small language model is distilled on GSM8K and its score rises, the gain can mean that the model solves more problems, or only that a regular expression can now read the end of its answer. We test both readings for a Qwen2.5-0.5B-Instruct student trained with reverse-KL on-policy distillation from a frozen Qwen2.5-1.5B-Instruct teacher. Every completion is scored twice: by the standard GSM8K \texttt{\#\#\#\#} string extractor, and by a fixed rule that accepts boxed values and compares numbers. On 200 GSM8K development items, distillation raises the score by $16.50$ percentage points under the first rule and lowers it by $7.50$ points under the second. The same opposite signs appear on 200 locked MATH problems, while both rules stay positive on two SVAMP sets. Across all sets, resampling from the current student during training is indistinguishable from distilling on trajectories frozen at initialization, and the student is not separated from the teacher. Even that picture is incomplete, because both rules miss correct answers written in prose or followed by a closing clause. When a reader records the final number on 100 items of each archived set without requiring a marker, on-policy distillation is not separated from the untouched student on either benchmark, and supervised fine-tuning on gold GSM8K solutions---which leads by 23 to 31 points under both rules---falls $18.00$ points below the untouched student on GSM8K. On a pre-specified 40-item slice, 62 of 63 right final numbers are supported by valid steps. In this setup, the measured gains come from where the answer is placed, not from how often the arithmetic succeeds. The project repository is \url{https://github.com/HerbertLee1026/DASE7506-Final-Project/}.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}
+
+An accuracy gain on GSM8K does not say what changed inside the model's output. The official evaluation extracts the string after \texttt{\#\#\#\#} and compares it to the reference string \citep{cobbe2021gsm8k}. A model that writes the same number inside \texttt{\textbackslash boxed\{...\}}, or ends with ``Therefore, the answer is 42,'' receives a score of zero. A model that writes \texttt{\#\#\#\# 10.} against a reference string \texttt{10} also receives zero. If training teaches a student to end with a clean \texttt{\#\#\#\#} line, its reported accuracy will climb even if it solves no new problems, and even if it solves fewer of them.
+
+Writing intermediate steps does not settle the question. Chain-of-thought prompting improves accuracy by eliciting a derivation \citep{wei2022cot}, yet outcome-supervised models can reach the right final number through broken steps \citep{uesato2022outcome,lightman2024verify}, and models trained on one word-problem surface often fail when the same arithmetic is phrased differently \citep{patel2021svamp,mirzadeh2025gsm}. A single benchmark number therefore mixes three things: whether the steps are sound, whether the final number is right, and whether the scorer notices that number.
+
+This paper separates those three quantities for one concrete run: a Qwen2.5-0.5B-Instruct student distilled on 1{,}000 GSM8K problems from a frozen Qwen2.5-1.5B-Instruct teacher \citep{qwen2025}. We ask three questions, each stated before the corresponding evaluation:
+\begin{enumerate}
+\item Does the sign of the distillation gain survive when the \texttt{\#\#\#\#} string extractor is replaced by a format-tolerant numeric rule, on GSM8K development items and on SVAMP?
+\item On a pre-specified sample read without regard to answer markers, do the written steps support the final number, and do the models solve more problems than the initial checkpoint?
+\item Does the sign pattern from the first question recur on a subset of MATH locked before decoding?
+\end{enumerate}
+
+The two automatic rules give a split verdict. On GSM8K development items, and again on the locked MATH problems, on-policy distillation beats the untouched student under the \texttt{\#\#\#\#} extractor and loses to it under the explicit numeric rule. The reason is already visible before any training. The untouched student places all 54 of its explicit GSM8K successes in \texttt{\textbackslash boxed\{...\}}, which the \texttt{\#\#\#\#} extractor ignores. The 1.5B teacher does the opposite: it beats the untouched student on the \texttt{\#\#\#\#} rule, 32 to 0, but trails it on the explicit rule, 34 to 54, because it often leaves a correct result inside a closing sentence. Distillation pulls the student away from boxes and toward the teacher's habits, raising one score while lowering the other. On SVAMP both rules stay positive, with the locked gain concentrated in subtraction, and on all sets the on-policy run is indistinguishable from distilling on trajectories sampled once from the initial student.
+
+The manual reading shows that even the explicit rule is still a format filter. Whenever it sees text after a box, such as ``Thus, Mabel has $\boxed{63}$ more marbles than Amanda,'' it abstains; whenever a model finishes in plain prose, both rules abstain. On the pre-specified 40-item audit, right final numbers are almost never lucky guesses: 62 of 63 are backed by valid arithmetic. On 100 items of each archived set, however, counting the committed number directly erases the apparent advantage of training. On-policy distillation is not separated from the untouched student on GSM8K or on SVAMP. Supervised fine-tuning on gold GSM8K solutions, which dominates every automatic table because every answer sits on a \texttt{\#\#\#\#} line, solves fewer of the 100 GSM8K problems by hand than the untouched student.
+
+\section{Related Work}
+
+Sequence-level knowledge distillation trains a student on whole outputs rather than fixed prefixes \citep{hinton2015distill,kim2016seqkd}. Because a student deployed at test time conditions on its own prefixes, \citet{agarwal2024gkd} sample trajectories from the student during training and score them under the teacher with a forward KL. \citet{gu2024minillm} instead minimize the reverse KL so that a smaller student concentrates on modes of the teacher distribution it can represent. Our on-policy run combines student sampling with token-level reverse KL under a LoRA parameterization \citep{hu2022lora}. It is not a reproduction of either paper's full recipe, and our fixed-trajectory control isolates the effect of resampling by holding the initial student trajectories fixed under the same loss.
+
+A separate line of work distills chain-of-thought rationales from larger models as target strings \citep{magister2023teaching,hsieh2023step}. In our on-policy and fixed-trajectory runs the teacher never supplies a target string; it only evaluates probabilities on sequences the student wrote. Supervised fine-tuning on the GSM8K reference solutions serves as the string-supervision control.
+
+Evaluation on math benchmarks is tied to surface conventions. GSM8K uses \texttt{\#\#\#\#} \citep{cobbe2021gsm8k}, MATH uses \texttt{\textbackslash boxed\{...\}} \citep{hendrycks2021math}, and SVAMP alters problem phrasing to break shallow cues \citep{patel2021svamp}. Prior work on process and outcome supervision asks whether a correct final answer was reached by valid steps \citep{uesato2022outcome,lightman2024verify}. Our audit asks the companion question as well: how often a valid derivation is counted as wrong only because the scorer refused its ending.
+
+\section{Experimental Setup}
+\label{sec:method}
+
+\subsection{Models and training objectives}
+
+The student is Qwen2.5-0.5B-Instruct and the frozen teacher is Qwen2.5-1.5B-Instruct. Every trained run starts from the same student checkpoint and updates a LoRA adapter of rank 8 and $\alpha=16$ on \texttt{q\_proj} and \texttt{v\_proj}, with zero dropout, using AdamW at learning rate $10^{-4}$, gradient clipping at 1.0, BF16 eager execution, and an effective batch size of 8. Training makes one pass over 1{,}000 GSM8K training problems (125 updates) at seeds 42, 123, and 2026. Rollouts sample at most 384 new tokens at temperature 1 from the full vocabulary. Evaluation is zero-shot and greedy, up to 512 new tokens, under the prompt ``Solve the math problem step by step. End with a separate line in the form \texttt{\#\#\#\# <number>}.''
+
+For a prompted problem $x$ and a sampled completion $y$, let $p_\theta$ be the student and $p_T$ the teacher. The distillation loss is the full-vocabulary reverse KL in FP32, averaged over valid answer tokens including the first end-of-sequence token:
+\begin{equation}
+\label{eq:rkl}
+\mathcal{L}(\theta)
+=
+\mathbb{E}_{x,y}
+\left[
+\frac{1}{|y|}
+\sum_{t=1}^{|y|}
+\mathrm{KL}\!\left(
+p_\theta(\cdot\mid x,y_{<t})
+\,\middle\|\,
+p_T(\cdot\mid x,y_{<t})
+\right)
+\right].
+\end{equation}
+We compare four student conditions. \emph{On-policy distillation} resamples $y$ from the current student at each step and minimizes \eqref{eq:rkl}. \emph{Fixed-trajectory distillation} samples 1{,}000 completions once from the initial student and minimizes \eqref{eq:rkl} on that frozen set. \emph{Gold-answer SFT} replaces \eqref{eq:rkl} with token cross-entropy on the reference GSM8K solutions. The \emph{untouched student} is the initial checkpoint, evaluated once. Across the 3{,}000 training rollouts collected during the three on-policy runs, 982 contain an explicit final number and 426 match the gold answer; the remaining rollouts receive reverse-KL updates without ever stating a final number.
+
+\subsection{Scoring rules and statistical comparisons}
+
+Every completion is scored on the full 200-item set; an unparsed completion counts as wrong. The \emph{original} rule takes the first \texttt{\#\#\#\#} number anywhere in the text, strips thousands commas, and compares strings against the reference answer (after canonicalizing SVAMP gold answers as decimals). It rejects boxed answers and rejects \texttt{\#\#\#\# 10.} when the reference is \texttt{10}.
+
+The \emph{explicit} rule was frozen before the comparisons. It accepts a \texttt{\textbackslash boxed\{...\}} expression, a \texttt{\#\#\#\#} field at the start of a line, or an ``answer is'' field, and compares values numerically, so \texttt{10}, \texttt{10.}, and \texttt{24.0} match. To avoid guessing among intermediate numbers, it abstains---counting the item wrong---if a box is unclosed or labeled as an intermediate step, if two explicit candidates disagree, if a \texttt{\#\#\#\#} marker appears mid-line, or if words follow the final marker. Plain prose endings with no marker are also rejected. Because each rule accepts endings the other rejects, neither rule is a subset of the other.
+
+For scorer $s$, reference system $r$, and seed $k$ on $n=200$ items, the paired difference in percentage points is
+\begin{equation}
+\label{eq:delta}
+\Delta_s^{(k,r)}
+=
+\frac{100}{n}
+\sum_{i=1}^{n}
+\left(
+C_s(y^{\mathrm{OPD}}_{k,i},i)
+-
+C_s(y^{r}_{k,i},i)
+\right),
+\end{equation}
+where $C_s\in\{0,1\}$ is correctness. We report the equal-weight mean across the three seeds. Confidence intervals resample the $n$ items with replacement 4{,}000 times (\texttt{default\_rng(731908)}), keeping the three seeds paired on each drawn item, and take the 2.5 and 97.5 percentiles. These intervals measure item-sampling variation for the fixed trained adapters, not variation across retraining, and are not adjusted for multiplicity.
+
+\subsection{Datasets and decoding records}
+
+The 200-item GSM8K development set was inspected while the pipeline was built and is therefore not a locked test set; a separate 500-item GSM8K holdout was kept sealed. From the 1{,}000 SVAMP problems remaining after deduplication and exact surface-overlap filtering against GSM8K train, one 200-item slice (\emph{SVAMP seen}) had been used earlier in the project and is descriptive. A second 200-item slice (\emph{SVAMP new}) was drawn without replacement from the remaining 800 problems at seed 42, with weights, scorers, and item order frozen before evaluation.
+
+For MATH \citep{hendrycks2021math}, \texttt{default\_rng(42).choice} in NumPy 2.2.6 drew 200 problems without replacement from the 5{,}000 test items sorted by content hash, and locked the list before any model ran on it. Of the 200 reference answers, 146 are numeric scalars under the explicit rule and 126 are plain numbers comparable by the original string rule; the remaining 54 non-scalar items are wrong for all systems and stay in the denominator of 200.
+
+The GSM8K and SVAMP student completions, together with the GSM8K teacher completion, come from the project's archived evaluation. The locked MATH completions for the untouched student, the three on-policy seeds, the three gold-answer SFT seeds, and the teacher were decoded on an RTX 4090 in BF16 with eager attention from weight files matching the archive checksums. Regenerating eight archived GSM8K completions on that GPU produced zero exact string matches, as expected across hardware and library stacks, so MATH is analyzed strictly within the GPU decoding. Teacher completions on the two SVAMP sets were also decoded on that GPU and are reported only as standalone counts.
+
+\subsection{Manual audit protocol}
+
+To answer the second question without new generation, 20 GSM8K development items and 20 locked SVAMP items were drawn without replacement before any labeling (\texttt{default\_rng(20261210)}). For each item, the archived completions of the untouched student, on-policy seed 42, and gold-answer SFT seed 42 were presented in random order as A, B, and C beside the problem and reference solution. Each trace was labeled for (a) whether the final number the trace commits to equals the reference value, regardless of marker, and (b) whether every written operation is arithmetically valid and matches the problem statement (or the reference equation on four ill-posed SVAMP items).
+
+Twenty items per set are enough to check whether right answers rest on valid steps, but too few to compare accuracy across systems. After the initial 40-item slice was locked, we drew 80 additional items from the remaining 180 of each set (\texttt{default\_rng(20261211)} in NumPy 2.0.2, which reproduces the first draw) and labeled those 480 traces under the same blind A/B/C randomization for the committed final number only. All manual labels were produced by a single annotator without a second rater.
+
+\section{Automatic Scorer Results}
+\label{sec:scorers}
+
+Tables~\ref{tab:counts} and \ref{tab:deltas} report the archived GSM8K and SVAMP evaluations.
+
+\begin{table*}[t]
+\caption{Correct final answers out of 200. Trained rows are equal-weight means of seeds 42, 123, and 2026. Unparsed answers remain in the denominator.}
+\label{tab:counts}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{GSM8K dev} & \multicolumn{2}{c}{SVAMP seen} & \multicolumn{2}{c}{SVAMP new} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+System & Orig. & Expl. & Orig. & Expl. & Orig. & Expl. \\
+\midrule
+Untouched student & 0 & 54 & 0 & 14 & 1 & 20 \\
+On-policy distillation & 33.00 & 39.00 & 33.33 & 35.33 & 35.67 & 37.67 \\
+Fixed trajectory & 34.00 & 39.67 & 29.67 & 32.00 & 32.00 & 32.33 \\
+Gold-answer SFT & 86.00 & 85.00 & 95.33 & 95.33 & 95.33 & 95.33 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{On-policy distillation minus the reference, in percentage points. Brackets are question-paired 95\% intervals at the fixed adapters.}
+\label{tab:deltas}
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Reference & Scorer & GSM8K dev & SVAMP seen & SVAMP new \\
+\midrule
+Untouched & Orig.
+  & $+16.50$ $[+12.83,+20.67]$
+  & $+16.67$ $[+12.67,+20.83]$
+  & $+17.33$ $[+13.17,+21.83]$ \\
+Untouched & Expl.
+  & $-7.50$ $[-14.50,-0.83]$
+  & $+10.67$ $[+5.33,+16.00]$
+  & $+8.83$ $[+3.00,+14.67]$ \\
+Fixed trajectory & Orig.
+  & $-0.50$ $[-3.67,+2.67]$
+  & $+1.83$ $[-1.33,+5.00]$
+  & $+1.83$ $[-1.50,+5.17]$ \\
+Fixed trajectory & Expl.
+  & $-0.33$ $[-3.67,+3.00]$
+  & $+1.67$ $[-1.50,+4.83]$
+  & $+2.67$ $[-0.67,+5.84]$ \\
+Gold-answer SFT & Orig.
+  & $-26.50$ $[-33.00,-20.00]$
+  & $-31.00$ $[-37.67,-24.17]$
+  & $-29.83$ $[-37.17,-22.33]$ \\
+Gold-answer SFT & Expl.
+  & $-23.00$ $[-29.67,-16.50]$
+  & $-30.00$ $[-36.83,-23.00]$
+  & $-28.83$ $[-36.00,-21.50]$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Why the GSM8K sign flips}
+
+On GSM8K development items, the untouched student never emits \texttt{\#\#\#\#}, so it scores 0 under the original rule while the three on-policy seeds answer 25, 30, and 44 items ($+16.50$ points). Under the explicit rule, the same untouched completions answer 54 items and the on-policy seeds answer 31, 39, and 47 ($-7.50$ points), with the entire confidence interval below zero.
+
+Table~\ref{tab:split} shows how the two rules partition the successes. Every one of the untouched student's 54 explicit successes is explicit-only because it ends in \texttt{\textbackslash boxed\{...\}}. After on-policy distillation, 31.67 of the 39.00 explicit successes are shared with the original rule. Distillation has taught the student to replace boxes with \texttt{\#\#\#\#} lines, but the number of new \texttt{\#\#\#\#} successes is smaller than the number of boxed successes lost.
+
+The frozen teacher exhibits the same tension without any gradient updates. It answers 32 GSM8K items under the original rule and 34 under the explicit rule---ahead of the untouched student on the prompted \texttt{\#\#\#\#} format, but 20 items behind it on the explicit rule. Comparing the two models item by item on the explicit rule, 41 items are solved only by the untouched student and 21 only by the teacher. Fourteen of those 41 teacher failures actually state the gold number in the closing lines, but in forms the explicit rule refuses; another 14 carry a marker with a wrong number, and 13 do not reach the gold number. On one item with gold answer 78, for example, both models compute $70+8=78$; the student finishes with $\boxed{78}$, whereas the teacher writes ``the total number of books in the classroom is 78 books.'' The explicit rule credits the box and rejects the sentence. Relative to this teacher, the distilled student's paired gap is $+0.50$ $[-5.83,+6.67]$ under the original rule and $+2.50$ $[-4.17,+9.17]$ under the explicit rule. Distillation brings the student to the teacher's score profile and no further.
+
+\subsection{SVAMP and the role of on-policy resampling}
+
+On SVAMP, both rules remain positive. On the locked sample, on-policy distillation answers 29, 38, and 40 items against 1 under the original rule ($+17.33$), and 29, 40, and 44 against 20 under the explicit rule ($+8.83$). Roughly half of the original-rule gain is therefore format alignment, while $+8.83$ points remain under the explicit rule. Table~\ref{tab:types} breaks the locked explicit counts down by the operation label in SVAMP: the gain comes almost entirely from the 100 subtraction problems, where all three seeds rise from 9 to between 16 and 30, while addition (42 items) stays flat at 6, 4, and 6.
+
+Two stored traces illustrate the two kinds of change that can move a score. On SVAMP item \texttt{chal-700} (gold 6), both the untouched student and on-policy seed 42 compute $10-4=6$, but the untouched student writes \texttt{\#\#\#\# 6.}, which fails string comparison against \texttt{6}, while the distilled model writes \texttt{\#\#\#\# 6}. On GSM8K item 5307 (gold 8), the untouched student reaches $\boxed{8}$ by the reference multiplications, whereas on-policy seed 42 tacks on an extra step and answers 12.
+
+Across GSM8K and both SVAMP sets, on-policy distillation minus fixed-trajectory distillation lies between $-0.50$ and $+2.67$ points, and all six intervals include zero (Table~\ref{tab:deltas}). Under the same reverse-KL loss and 384-token budget, refreshing trajectories from the current student adds no detectable benefit over training on trajectories drawn once from the initial student. By contrast, gold-answer SFT answers 85 to 95 of 200 items under both rules, with almost no split between them (Table~\ref{tab:split}). Section~\ref{sec:audit} tests whether that 23 to 31 point lead reflects better problem solving or simply universal \texttt{\#\#\#\#} formatting.
+
+\begin{table}[t]
+\caption{Items out of 200 on which the two rules agree or split. Trained rows are seed means. The untouched student is one shared run.}
+\label{tab:split}
+\centering
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+Set & System & Both & Orig.\ only & Expl.\ only \\
+\midrule
+GSM8K dev & Untouched & 0 & 0 & 54 \\
+GSM8K dev & On-policy & 31.67 & 1.33 & 7.33 \\
+GSM8K dev & Gold SFT & 85.00 & 1.00 & 0.00 \\
+SVAMP new & Untouched & 0 & 1 & 20 \\
+SVAMP new & On-policy & 35.67 & 0.00 & 2.00 \\
+SVAMP new & Gold SFT & 95.33 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Explicit-rule correct counts on the locked SVAMP sample, by the operation stored with each item. On-policy seeds are 42, 123, and 2026.}
+\label{tab:types}
+\centering
+\footnotesize
+\begin{tabular}{lrlc}
+\toprule
+Type & $n$ & Untouched & On-policy seeds \\
+\midrule
+Subtraction & 100 & 9 & 16, 30, 29 \\
+Addition & 42 & 6 & 6, 4, 6 \\
+Common-division & 37 & 3 & 6, 3, 7 \\
+Multiplication & 21 & 2 & 1, 3, 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Locked MATH evaluation}
+\label{sec:mathresult}
+
+Table~\ref{tab:math} reports the GPU decoding on the 200 locked MATH problems. The GSM8K sign flip repeats on this harder distribution. Under the explicit rule, the untouched student answers 38 problems (all 38 in boxes) and the on-policy seeds answer 27, 28, and 28, for a paired gap of $-5.17$ $[-10.00,-0.33]$. Under the original rule, the untouched student answers 0 and the on-policy seeds answer 7, 3, and 10, for a gap of $+3.33$ $[+1.50,+5.33]$. The teacher answers 10 under the original rule and 27 under the explicit rule, and neither on-policy-minus-teacher interval excludes zero. On the same GPU stack, the teacher answers 40 and 41 items on SVAMP seen and 31 and 30 on SVAMP new under the original and explicit rules.
+
+Gold-answer SFT behaves differently on MATH than on GSM8K or SVAMP. Its three seeds answer 20, 14, and 18 problems under the original rule and 31, 25, and 33 under the explicit rule. On-policy distillation trails it by $5.33$ points under the original rule, but by only $1.00$ point $[-5.33,+3.00]$ under the explicit rule. Unlike on GSM8K, gold-answer SFT no longer puts every correct answer on a \texttt{\#\#\#\#} line: on average 17.00 of its correct answers are counted by both rules and 12.67 only by the explicit rule, and its explicit score is $-4.17$ $[-9.34,+0.83]$ relative to the untouched student.
+
+\begin{table}[t]
+\caption{On-policy distillation minus the reference on the locked 200 MATH items, in percentage points, with the same item interval as Table~\ref{tab:deltas}. Gold-answer SFT uses three seeds. The teacher is one run.}
+\label{tab:math}
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+Reference & Scorer & Mean gap & 95\% interval \\
+\midrule
+Untouched & Orig. & $+3.33$ & $[+1.50,+5.33]$ \\
+Untouched & Expl. & $-5.17$ & $[-10.00,-0.33]$ \\
+Gold-answer SFT & Orig. & $-5.33$ & $[-9.00,-2.00]$ \\
+Gold-answer SFT & Expl. & $-1.00$ & $[-5.33,+3.00]$ \\
+Teacher & Orig. & $-1.67$ & $[-5.17,+1.50]$ \\
+Teacher & Expl. & $+0.33$ & $[-5.00,+5.17]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Manual Step and Answer Audit}
+\label{sec:audit}
+
+Table~\ref{tab:audit} summarizes the pre-specified 40-item blind audit (120 completions). Sixty-three completions commit to the gold final number, and in 62 of those 63 every written arithmetic step is valid. The single ungrounded success is on-policy seed 42 on SVAMP item \texttt{chal-904}, which writes $11-12=-1$ and then asserts that Danny has 1 more bottle cap. Conversely, one trace has valid steps but stops at an intermediate quantity (GSM8K item 2419, where on-policy seed 42 computes 50 pounds of meat per day and omits the division by 5 pounds per rabbit). Every completion credited by either automatic scorer on this slice is also valid by hand. False positives from flawed derivations are not what drives the scores here.
+
+False negatives are. Across the two 20-item sets, the untouched student reaches the gold number 22 times by hand, but the explicit rule credits only 9 of them and the original rule credits 0. Of the 13 missed successes, five state the answer only in prose (e.g., ``So, Paul has 37 books left with him''), six place the number in \texttt{\textbackslash boxed\{...\}} and continue the sentence after the box (which the explicit rule rejects as nonterminal), and two write ``The final answer is:'' with the box on the next line. On-policy seed 42 has 14 such uncredited right answers across the 40 items, all in prose or mid-paragraph \texttt{\#\#\#\#}. Gold-answer SFT has none: whenever it reaches the right number, it puts that number on a final \texttt{\#\#\#\#} line, so both scorers credit 100\% of its true solutions.
+
+Table~\ref{tab:hand} expands the committed-number count to 100 items per dataset for seed 42. When answers are read without requiring a marker, the rankings from Table~\ref{tab:deltas} disappear. On GSM8K, the untouched student solves 61 of 100 items, on-policy seed 42 solves 53, and gold-answer SFT solves 43. The paired hand gap for on-policy minus untouched is $-8.00$ $[-19.00,+3.00]$, and on SVAMP (58 vs.\ 64) it is $+6.00$ $[-5.00,+16.00]$; neither interval excludes zero. Gold-answer SFT, by contrast, is $-18.00$ $[-30.00,-6.00]$ points below the untouched student on GSM8K and $-10.00$ $[-21.00,+1.00]$ on SVAMP. On GSM8K item 274 (gold 63), for example, the untouched student derives $85/5=17$, $2\times 17-12=22$, and $85-22=63$, then writes ``Thus, Mabel has $\boxed{63}$ more marbles than Amanda,'' which both scorers mark wrong; gold-answer SFT writes $17-12=5$ and \texttt{\#\#\#\# 80}. On these 100-item samples, both automatic scorers credit all 43 and 48 of gold-answer SFT's true solutions, while crediting fewer than half of the untouched student's on GSM8K (29 of 61) and one-seventh on SVAMP (8 of 58). Both the GSM8K reversal and the large apparent lead of gold-answer SFT are consequences of which endings the scorers are willing to read.
+
+\begin{table}[t]
+\caption{Blind audit of 20 GSM8K development and 20 locked SVAMP items, seed 42. ``Hand'' counts final numbers equal to gold. ``Supp.'' requires every written step to be valid. Expl.\ and Orig.\ are the frozen automatic scorers.}
+\label{tab:audit}
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+Set & System & Hand & Supp. & Expl. & Orig. \\
+\midrule
+GSM8K & Untouched & 12 & 12 & 7 & 0 \\
+GSM8K & On-policy & 11 & 11 & 4 & 3 \\
+GSM8K & Gold SFT & 8 & 8 & 8 & 8 \\
+SVAMP & Untouched & 10 & 10 & 2 & 0 \\
+SVAMP & On-policy & 12 & 11 & 5 & 5 \\
+SVAMP & Gold SFT & 10 & 10 & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Committed final numbers equal to gold out of 100 items, seed 42. The first 20 items per set are the pre-specified slice in Table~\ref{tab:audit}; the remaining 80 were drawn afterward and labeled for the final number only.}
+\label{tab:hand}
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Set & System & Hand & Expl. & Orig. \\
+\midrule
+GSM8K & Untouched & 61 & 29 & 0 \\
+GSM8K & On-policy & 53 & 20 & 15 \\
+GSM8K & Gold SFT & 43 & 43 & 43 \\
+SVAMP & Untouched & 58 & 8 & 1 \\
+SVAMP & On-policy & 64 & 14 & 14 \\
+SVAMP & Gold SFT & 48 & 48 & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+
+Our scope is narrow by design. Step validity was checked on the pre-specified 40-item slice, whereas the 80 follow-up items per set were drawn after seeing the first slice and were labeled only for the committed final number. All manual labels come from one annotator, albeit blind to system identity, and cover seed 42 rather than all three seeds; they do not extend to MATH, where multi-step algebra may fail in ways elementary word problems do not. Four audited SVAMP problems are ill-posed in the source dataset.
+
+On the benchmark side, GSM8K development items were not held out during pipeline checks, SVAMP seen is descriptive, and SVAMP new and MATH are single 200-item draws rather than controlled symbolic perturbations \citep{mirzadeh2025gsm}. Fifty-four MATH reference answers are non-scalars outside the numeric rule. Finally, the experiments cover one student--teacher pair, one LoRA configuration, three seeds, and a 384-token training rollout cap (512 at evaluation), under which most on-policy training rollouts never reach an explicit final answer.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+For Qwen2.5-0.5B-Instruct distilled from Qwen2.5-1.5B-Instruct on GSM8K, the answer to the title question is that the observed gains fit the answer format. Replacing the \texttt{\#\#\#\#} string extractor with a numeric rule that accepts boxes flips the distillation effect from $+16.50$ to $-7.50$ points on GSM8K development items and from $+3.33$ to $-5.17$ on locked MATH problems, while leaving a subtraction-driven gain on SVAMP. Resampling trajectories on-policy provides no detectable benefit over distilling on initial student trajectories, and the student does not surpass its teacher. Most importantly, reading 100 completions per set by hand shows that both automatic scorers severely undercount the untouched and distilled models whenever they state a correct result in prose or continue a sentence after a box. Once those unmarked answers are counted, on-policy distillation is no better than the untouched student, and gold-answer SFT is worse on GSM8K despite dominating both automatic metrics. Claims that distillation improved mathematical reasoning on these benchmarks cannot be separated from the parser used to grade the final line.
+
+\section*{Acknowledgments}
+
+Names, affiliations, and a contribution statement for each group member are to be added before submission.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

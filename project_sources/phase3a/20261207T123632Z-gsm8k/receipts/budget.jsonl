@@ -1,0 +1,6 @@
+{"id": "5421cd6b64d9", "event": "start", "mode": "probe", "wall": 1796647256.0405161, "remaining_s": 7200}
+{"id": "5421cd6b64d9", "event": "end", "mode": "probe", "wall": 1796647256.1061084, "elapsed_s": 0.06559439608827233, "exit": 1}
+{"id": "f993520e88ec", "event": "start", "mode": "probe", "wall": 1796647278.2755165, "remaining_s": 7199.934405603912}
+{"id": "f993520e88ec", "event": "end", "mode": "probe", "wall": 1796647411.1293025, "elapsed_s": 132.8537883500103, "exit": 0}
+{"id": "4282b102be0a", "event": "start", "mode": "formal", "wall": 1796647499.1356683, "remaining_s": 7067.080617253901}
+{"id": "4282b102be0a", "event": "end", "mode": "formal", "wall": 1796648603.3330197, "elapsed_s": 1104.197353954194, "exit": 0}

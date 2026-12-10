@@ -1,0 +1,11 @@
+﻿split,scorer,sample_n,dual_reviewed,human_determinate,human_uncertain,missing_human,TP,FP,FN,TN,false_accept_fraction,false_miss_fraction,status
+historical_validation,historical,56,0,0,NA,56,NA,NA,NA,NA,NA,NA,待双人独立评审
+historical_validation,gsm_original,56,0,0,NA,56,NA,NA,NA,NA,NA,NA,待双人独立评审
+historical_validation,harness_strict,56,0,0,NA,56,NA,NA,NA,NA,NA,NA,待双人独立评审
+historical_validation,harness_flexible,56,0,0,NA,56,NA,NA,NA,NA,NA,NA,待双人独立评审
+historical_validation,explicit,56,0,0,NA,56,NA,NA,NA,NA,NA,NA,待双人独立评审
+development,historical,4,0,0,NA,4,NA,NA,NA,NA,NA,NA,待双人独立评审
+development,gsm_original,4,0,0,NA,4,NA,NA,NA,NA,NA,NA,待双人独立评审
+development,harness_strict,4,0,0,NA,4,NA,NA,NA,NA,NA,NA,待双人独立评审
+development,harness_flexible,4,0,0,NA,4,NA,NA,NA,NA,NA,NA,待双人独立评审
+development,explicit,4,0,0,NA,4,NA,NA,NA,NA,NA,NA,待双人独立评审

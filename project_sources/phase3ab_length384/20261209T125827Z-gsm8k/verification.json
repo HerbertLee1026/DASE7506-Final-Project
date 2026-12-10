@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "unique_validation_answers": 3400,
+  "unique_questions": 200,
+  "score_decisions": 10200,
+  "mismatched_decisions": 0,
+  "core_answers": 2000,
+  "core_scorer_disagreements": 164,
+  "all_scorer_disagreements": 227,
+  "paired_questions_by_seed": 1800,
+  "score_sensitive_paired_observations": 268,
+  "training_trajectories": 12000,
+  "blind_archive_identical_files": 9,
+  "new_training_steps": 0,
+  "new_forward_passes": 0,
+  "new_downloads": 0
+}

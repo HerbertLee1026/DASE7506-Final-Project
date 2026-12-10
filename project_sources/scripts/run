@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -eo pipefail
+cd "$(dirname "$0")/.."
+root="$PWD"
+export PATH="$root/.venv/bin:$root/../bin:$PATH"
+mkdir -p .cache/{tmp,hf,xdg,ascend,logs,home}
+export HOME="$root/.cache/home" XDG_CACHE_HOME="$root/.cache/xdg" TMPDIR="$root/.cache/tmp"
+export HF_HOME="$root/.cache/hf" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export ASCEND_CACHE_PATH="$root/.cache/ascend" ASCEND_WORK_PATH="$root/.cache/ascend"
+export ASCEND_PROCESS_LOG_PATH="$root/.cache/logs" PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4
+source /usr/local/Ascend/cann/set_env.sh
+export LD_LIBRARY_PATH="/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:${LD_LIBRARY_PATH:-}"
+exec .venv/bin/python -u "$@"

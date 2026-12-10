@@ -1,0 +1,6 @@
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+pyarrow==20.0.0
+dulwich==0.22.8
+einops==0.8.1

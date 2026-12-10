@@ -1,0 +1,6 @@
+step,instance,status,impact,log,device_budget_s,recovery
+probe entry,all,recovered-before-device-load,"syntax error in diagnostic log field, zero generated",logs/probe-01.log,0.06559439608827233,renamed duplicate keyword and checked compilation; successful retry in logs/probe-02.log
+human review,60 sampled outputs,pending,"human agreement, false accepts and misses unknown",review/,0,"two human raters independently return worksheets, then adjudicate"
+CPU FP32 reference,E0/E1 and adapters,skipped,cross-backend numerical drift unverified,probe_plan.json,0,explicit existing authorization for CPU checkpoint inference plus available RAM
+published recipe,Qwen instruct public table,partially identifiable,cannot attribute published gap to single factor,protocol_sources.md,0,"original evaluation version, input, decoding and scoring receipt"
+sealed data,official historical test and 500 holdout,reserved by design,no new test-side inference or assessment,splits.json,0,separate future decision for holdout after protocol confirmation

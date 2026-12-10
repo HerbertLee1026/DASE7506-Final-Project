@@ -1,0 +1,81 @@
+--- original/scoring.py
++++ fixed/scoring.py
+@@ -57,6 +57,26 @@
+  last=max(candidates,key=lambda r:r['span'][1])
+  if not re.fullmatch(r'(?:\s|\\[\]\)]|[$*.!])+|',text[last['span'][1]:]):
+   return record(text,None,None,'nonterminal_or_unit_ambiguous',candidates=candidates)
++ # Validate the whole boxed field, including earlier fields preceding the last candidate.
++ boxes={r['span'][0]:r for r in candidates if r.get('style')=='boxed'}
++ for field in FIELD.finditer(text):
++  end=text.find('\n',field.end())
++  if end<0:end=len(text)
++  box=BOX.search(text,field.end(),end)
++  if box is None:continue
++  value=boxes[box.start()]
++  left=text[field.end():box.start()]
++  right=text[value['span'][1]:end]
++  if (not re.fullmatch(r'(?:\s|[$*]|\\[\[(])*',left)
++      or not re.fullmatch(r'(?:\s|[$*.!]|\\[\])])*',right)):
++   return record(text,None,None,'non_scalar_boxed_field',candidates=candidates)
++ for pos in boxes:
++  prefix=text[text.rfind('\n',0,pos)+1:pos]
++  prefix=re.sub(r'(?:\s|[$*]|\\[\[(])*$', '', prefix)
++  if re.search(r'[+−*/×÷-]$',prefix):
++   return record(text,None,None,'operator_outside_box',candidates=candidates)
++  if re.search(r'(?i)(?:intermediate(?: result)?|subtotal|step [0-9]+)\s*[:=]$',prefix):
++   return record(text,None,None,'process_box',candidates=candidates)
+  return {**last,'candidates':candidates}
+ def norm_h(s):
+  for pat in TASK['metric_list'][0]['regexes_to_ignore']:s=re.sub(pat,'',s)
+--- original/portable/scoring.py
++++ fixed/portable/scoring.py
+@@ -54,4 +54,24 @@
+  last=max(candidates,key=lambda r:r['span'][1])
+  if not re.fullmatch(r'(?:\s|\\[\]\)]|[$*.!])+|',text[last['span'][1]:]):
+   return record(text,None,None,'nonterminal_or_unit_ambiguous',candidates=candidates)
++ # Validate the whole boxed field, including earlier fields preceding the last candidate.
++ boxes={r['span'][0]:r for r in candidates if r.get('style')=='boxed'}
++ for field in FIELD.finditer(text):
++  end=text.find('\n',field.end())
++  if end<0:end=len(text)
++  box=BOX.search(text,field.end(),end)
++  if box is None:continue
++  value=boxes[box.start()]
++  left=text[field.end():box.start()]
++  right=text[value['span'][1]:end]
++  if (not re.fullmatch(r'(?:\s|[$*]|\\[\[(])*',left)
++      or not re.fullmatch(r'(?:\s|[$*.!]|\\[\])])*',right)):
++   return record(text,None,None,'non_scalar_boxed_field',candidates=candidates)
++ for pos in boxes:
++  prefix=text[text.rfind('\n',0,pos)+1:pos]
++  prefix=re.sub(r'(?:\s|[$*]|\\[\[(])*$', '', prefix)
++  if re.search(r'[+−*/×÷-]$',prefix):
++   return record(text,None,None,'operator_outside_box',candidates=candidates)
++  if re.search(r'(?i)(?:intermediate(?: result)?|subtotal|step [0-9]+)\s*[:=]$',prefix):
++   return record(text,None,None,'process_box',candidates=candidates)
+  return {**last,'candidates':candidates}
+--- original/data.py
++++ fixed/data.py
+@@ -1,7 +1,7 @@
+ import json
+ import random
+ import re
+-from decimal import Decimal
++from decimal import Decimal, localcontext
+ from pathlib import Path
+ 
+ import pyarrow as pa
+@@ -42,7 +42,12 @@
+     match = re.fullmatch(r"\s*####\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*", lines[-1])
+     if not match:
+         return None
+-    return str(Decimal(match.group(1).replace(",", "")).normalize())
++    value = Decimal(match.group(1).replace(",", ""))
++    if value.is_zero():
++        return "0"
++    with localcontext() as context:
++        context.prec = max(context.prec, len(value.as_tuple().digits))
++        return str(value.normalize())
+ 
+ 
+ def through_eos(ids, eos):

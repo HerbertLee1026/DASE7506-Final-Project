@@ -1,0 +1,3 @@
+role,path,revision_from_cached_metadata,receipt,receipt_sha,weight_sha256
+student,${MODEL_ROOT}/Qwen2.5-0.5B-Instruct,7ae557604adf67be50417f59c2c2f167def9a775,${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/.cache/huggingface/download/model.safetensors.metadata,f93b418bae624677e629224f01f19518b1910ee140da1e3d94cf67b6d9f4cd7b,fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+teacher,${MODEL_ROOT}/Qwen2.5-1.5B-Instruct,989aa7980e4cf806f80c7fef2b1adb7bc71aa306,${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/.cache/huggingface/download/model.safetensors.metadata,dc2bf997bf43240ea71b9cf520f6254ce2fcc780b5b9e55de30f31013ff5e25c,dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee

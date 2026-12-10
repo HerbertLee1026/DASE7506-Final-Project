@@ -1,0 +1,30 @@
+{
+  "recorded": "2026-12-06T16:33:45.922482+00:00",
+  "platform": "Linux-5.10.0-318.0.0.221.oe2203sp4.aarch64-aarch64-with-glibc2.38",
+  "python": "3.12.13",
+  "os": {
+    "NAME": "openEuler",
+    "ID": "openEuler",
+    "PRETTY_NAME": "openEuler 24.03 (LTS-SP3)",
+    "VERSION": "24.03 (LTS-SP3)",
+    "VERSION_ID": "24.03",
+    "ANSI_COLOR": "0;31"
+  },
+  "affinity": 640,
+  "cgroup": {
+    "cpu/cpu.cfs_quota_us": "8000000",
+    "cpu/cpu.cfs_period_us": "100000",
+    "memory/memory.limit_in_bytes": "240518168576",
+    "cpuset/cpuset.cpus": "0-639"
+  },
+  "mapping": {
+    "returncode": 0,
+    "text": "\tNPU ID                         Chip ID                        Chip Logic ID                  Chip Phy-ID                    Chip Name                     \n\t5                              0                              0                              10                             Ascend910\n\t5                              1                              1                              11                             Ascend910\n\t5                              2                              -                              -                              Mcu                           \n"
+  },
+  "board": {
+    "returncode": 0,
+    "text": "\tNPU ID                         : 5\n\tProduct Name                   : IT22HMDA_2_S\n\tModel                          : NA\n\tManufacturer                   : Huawei\n\tSerial Number                  : 102567200264\n\tSoftware Version               : 25.5.2\n\tFirmware Version               : 7.8.0.7.220\n\tCompatibility                  : OK\n\tBoard ID                       : 0x71\n\tMain Board ID                  : 0x14\n\tPCB ID                         : B\n\tBOM ID                         : 2\n\tPCIe Bus Info                  : 0000:89:00.0\n\tSlot ID                        : 5\n\tClass ID                       : NA\n\tPCI Vendor ID                  : 0x19E5\n\tPCI Device ID                  : 0xD803\n\tSubsystem Vendor ID            : 0x19E5\n\tSubsystem Device ID            : 0x3001\n\tChip Count                     : 2\n"
+  },
+  "driver": "Version=25.5.2\nascendhal_version=7.35.23\naicpu_version=1.0\ntdt_version=1.0\nlog_version=1.0\nprof_version=2.0\ndvppkernels_version=1.1\ntsfw_version=1.0\nInnerversion=V100R001C23SPC007B221\ncompatible_version=[V100R001C19],[V100R001C20],[V100R001C21],[V100R001C22],[V100R001C23]\ncompatible_version_fw=[7.0.0,8.9.9]\npackage_version=25.5.2\n",
+  "cann": "/usr/local/Ascend/cann-9.1.0"
+}

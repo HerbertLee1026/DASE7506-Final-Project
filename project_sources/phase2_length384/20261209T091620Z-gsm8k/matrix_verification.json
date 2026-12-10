@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-09T12:35:19Z",
+  "unique_training_trajectories": 6000,
+  "optimizer_updates": 750,
+  "unique_formal_validation_predictions": 1200,
+  "probe_answers": 400,
+  "last_step": 125,
+  "reload_token_reproductions": 1200,
+  "technical_checks": 6,
+  "same_initial_batch_all_seeds": true,
+  "device_seconds": 11667.07594330865,
+  "npu_hours": 3.240854428696847,
+  "disk_allocated_bytes_at_verify": 230260736,
+  "free_bytes": 476264811765760,
+  "peak_device_count": 1,
+  "official_test_rows_opened": 0,
+  "independent_holdout_rows_opened": 0,
+  "failures": 0
+}

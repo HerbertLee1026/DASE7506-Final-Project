@@ -1,0 +1,176 @@
+{
+  "protocol": "P2-Q05-Q15-v1",
+  "phase1_config": "configs/phase1.json",
+  "assets": "runs/20261205T134546Z-assets-26125202",
+  "device": 0,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "train_size": 1000,
+  "validation_size": 200,
+  "test_size": 1319,
+  "batch": 8,
+  "accumulation": 1,
+  "epochs": 1,
+  "rollout_max": 384,
+  "eval_max": 512,
+  "eval_batch": 96,
+  "eval_sampling": "greedy",
+  "answer_rule": "Phase 1 strict final",
+  "checkpoint": "last",
+  "precision": "bfloat16",
+  "attention": "eager",
+  "loss_precision": "float32",
+  "kl_direction": "student_to_teacher",
+  "loss_normalization": "mean_over_valid_completion_tokens",
+  "token_mask": "Phase 1 shifted next token, include first EOS, ignore prompt and padding",
+  "topk": 5,
+  "diagnostic_tokens": "first 32 completion tokens of E0 on first 8 validation IDs",
+  "methods": {
+    "E0": "initial student",
+    "E1": "teacher",
+    "E2": "gold CE",
+    "E3": "teacher fixed trajectories CE",
+    "E4": "E3 identical trajectories and cached teacher full BF16 logits, reverse KL",
+    "E5": "initial student fixed trajectories, reverse KL",
+    "E6": "current student fresh trajectories, reverse KL"
+  },
+  "order": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E6",
+    "E4",
+    "E5"
+  ],
+  "split_rule": "old train_ids[0:1000], old validation_ids plus old train_ids[1000:1168]; seed permutes visits only",
+  "pairing": "same LoRA initial tensor digest and visit order within seed; seed-specific rollout RNG per batch, common for E5/E6",
+  "comparison": "matched visits and optimizer steps; no token or time matched secondary analysis",
+  "teacher_gate": "validation E1 exact-match strictly above E0 with positive extraction rate; otherwise stop this pair and investigate 7B",
+  "test_gate": "freeze protocol, row IDs, final checkpoint hashes and training roster before any official predictions",
+  "pilot": "reuse original 200-row teacher contexts and 32 validation rows, seed 43127, eval limit 192 and eval batch 8 for new E4 only",
+  "validation_curve": "baseline and final validation endpoints; no intermediate checkpoint selection",
+  "budgets": {
+    "device_count": 1,
+    "stage_npu_hours": 10,
+    "per_job_wall_seconds": 3600,
+    "disk_budget_gib": 150,
+    "minimum_free_gib": 35,
+    "estimate_training_hours_per_seed": [
+      0.35,
+      0.65
+    ],
+    "estimate_full_eval_and_overhead_hours": [
+      1.5,
+      7
+    ],
+    "estimate_peak_training_gib": [
+      11,
+      32
+    ],
+    "estimate_three_full_logit_caches_gib": [
+      77,
+      85
+    ],
+    "priority_under_constraint": "finish seed 42 and evaluation, prioritize E4/E5/E6 repeat seeds"
+  },
+  "stops": [
+    "nonfinite loss or gradient",
+    "zero gradient",
+    "OOM",
+    "device mismatch",
+    "row or content mismatch",
+    "checkpoint reload mismatch",
+    "wrong scoring",
+    "unapproved CPU fallback",
+    "budget exceeded"
+  ],
+  "performance": "synchronize each measured segment; record allocated and reserved peak per segment; separate first step; offline shared generation counted once physically and attributed in full to each dependent method for standalone comparison",
+  "phase3": "recommendations only",
+  "methods_to_train": [
+    "E6",
+    "E5"
+  ],
+  "official_test": false,
+  "validation_protocol": "d585cd0abf3dbd6f2b7a0a371ca3808e2a80b24b13e99a840b3fd96a9b80211f",
+  "checkpoint_selection": "step 125",
+  "validation_replay": "all 200 in live LoRA and all 200 after clean reload",
+  "score_columns": [
+    "gsm_original",
+    "explicit",
+    "historical"
+  ],
+  "phase2_git": "7faf1a53abb5110f51b8aabc618ea219ea7df1be",
+  "phase1_git": "8c0396971e0ab7ac58a18b1c61950e5dac38ed2b",
+  "split_sha256": "7d30733eb300b1a787725c146ac4b323a8e9f0a29f160b88184533c0c0ea5816",
+  "base_config": {
+    "student": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "teacher": "${MODEL_ROOT}/Qwen2.5-1.5B-Instruct",
+    "dataset": "${GSM8K_ROOT}",
+    "seed": 43127,
+    "device": 0,
+    "precision": "bfloat16",
+    "attention": "eager",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_dropout": 0,
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "max_grad_norm": 1,
+    "temperature": 1,
+    "rollout_max": 96,
+    "eval_max": 192,
+    "rollout_refresh_interval": 1,
+    "token_selection": "all_completion_through_first_eos",
+    "loss_type": "reverse_kl",
+    "prompt": "Solve the math problem step by step. End with a separate line in the form #### <number>.",
+    "smoke": {
+      "size": 8,
+      "batch": 4,
+      "validation": 8
+    },
+    "pilot": {
+      "size": 200,
+      "batch": 8,
+      "validation": 32
+    }
+  },
+  "limits": {
+    "stage_hours": 10,
+    "per_job_s": 3600,
+    "disk_gib": 150,
+    "min_free_gib": 35
+  },
+  "historical_96_E6": {
+    "42": [
+      1000,
+      942,
+      8,
+      4
+    ],
+    "123": [
+      1000,
+      950,
+      5,
+      3
+    ],
+    "2026": [
+      1000,
+      938,
+      10,
+      8
+    ]
+  }
+}

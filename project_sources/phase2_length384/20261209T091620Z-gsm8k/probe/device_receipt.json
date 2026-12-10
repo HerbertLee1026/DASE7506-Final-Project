@@ -1,0 +1,6 @@
+{
+  "time": "2026-12-09T09:33:56Z",
+  "elapsed_s": 924.467075001914,
+  "scope": "timeout process from kernel start ticks through exit (poll resolution <=1s), imports, both loads, generation, scoring, release",
+  "success": true
+}

@@ -1,0 +1,17 @@
+experiment: GSM8K-trained E6 on SVAMP, 384-token extension
+parent_plan: ../20261208T163352Z-svamp/plan.yaml
+historical_control: reproduce seen E6-96 minus shared E0 from the saved text before any inference
+data: local SVAMP.json only, decimal gold conversion and exact text grouping from original Phase 4
+seen: unchanged previous 200 ordered IDs, descriptive only
+new: exclude all previously used IDs and normalized full texts, including other documented project uses, then random.Random(42).sample(sorted(eligible_ids),200) preserving order
+exposure: audit recorded project files; external or undocumented development use and base pretraining exposure unknown
+generation: locked 3A template and instruction, zero-shot, BF16 eager, greedy, left padding, 96+96+8 questions, no stop strings, first EOS included, max_new_tokens=512
+model_input: stripped Body plus newline plus stripped Question; IDs, answer, equation and type excluded
+scorers: frozen original Phase 4 grading.evaluate, gsm_original and explicit, applied to one shared completion
+seen_inference: only six step-125 E6-384/E5-384 adapters, all three seeds
+new_inference: shared E0 once plus E6-384, E6-96, E5-384 and E2-SFT, each at 42/123/2026
+analysis: for each domain separately, E6-384 minus E0, E6-96, E5-384, E2-SFT; recover historical E6-96 minus E0; net, paired wins/losses/ties, 4000 question-paired bootstrap with seed 731908, equal-weight seed mean, sample SD
+budget: one logical NPU 0, 1800 seconds inclusive of startup/load/retries, 100 MiB additional persistent storage
+stopping: never select by score; commit whole batches; stop on unresolved in-flight batch, identity mismatch, cap, OOM or nonfinite; no repetition of already evaluated new questions per instance
+resource_accounting: clock begins before inference subprocess launch and ends after exit; synchronization per batch; no training, network or sealed GSM evaluation
+

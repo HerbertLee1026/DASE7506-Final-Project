@@ -1,0 +1,9 @@
+{
+  "start_allocated_bytes": 4096,
+  "start_file_bytes": 0,
+  "end_allocated_bytes": 2392064,
+  "end_file_bytes": 1066567,
+  "limit_bytes": 104857600,
+  "download_bytes": 339970,
+  "npu_wall_s": 478.3153767930344
+}

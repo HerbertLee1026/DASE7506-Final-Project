@@ -1,0 +1,6 @@
+{"time":"2026-12-09T09:33:56Z","method":"E6","seed":42,"used_s":924.467075001914,"remaining_s":35075.532924998086,"per_job_s":3600,"forecast_s":2311.0160826324136,"free_bytes":476412201312256,"project_bytes":2719744}
+{"time":"2026-12-09T10:03:23Z","method":"E5","seed":42,"used_s":2691.501174355857,"remaining_s":33308.49882564414,"per_job_s":3600,"forecast_s":2208.792624192429,"free_bytes":476320018874368,"project_bytes":39878656}
+{"time":"2026-12-09T10:34:57Z","method":"E6","seed":123,"used_s":4584.714050311828,"remaining_s":31415.285949688172,"per_job_s":3600,"forecast_s":2287.6543595686962,"free_bytes":476210831503360,"project_bytes":77922304}
+{"time":"2026-12-09T11:03:36Z","method":"E5","seed":123,"used_s":6303.765439635841,"remaining_s":29696.23456036416,"per_job_s":3600,"forecast_s":2241.3743185974695,"free_bytes":476091175690240,"project_bytes":115638272}
+{"time":"2026-12-09T11:34:15Z","method":"E6","seed":2026,"used_s":8142.825632188702,"remaining_s":27857.174367811298,"per_job_s":3600,"forecast_s":2255.7370491208712,"free_bytes":475963122544640,"project_bytes":153649152}
+{"time":"2026-12-09T12:02:42Z","method":"E5","seed":2026,"used_s":9849.899959840579,"remaining_s":26150.10004015942,"per_job_s":3600,"forecast_s":2231.358221209666,"free_bytes":475758068314112,"project_bytes":191365120}

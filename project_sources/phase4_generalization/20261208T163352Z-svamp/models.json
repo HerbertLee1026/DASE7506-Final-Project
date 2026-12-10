@@ -1,0 +1,72 @@
+{
+  "E0-42": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": null,
+    "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "config_sha256": null,
+    "available": true
+  },
+  "E6-42": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T154440Z-train-E6-42-9fae3c6f/checkpoint-125",
+    "sha256": "c6416c7fe6f6b5500e32ab944395a6a9e852e1062ac665aae3a7021dbba7e88a",
+    "config_sha256": "018a2302543f5e723904461fa00eeb7fd0ff6055e91273ee9157116b95e6acb8",
+    "available": true
+  },
+  "E5-42": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T155638Z-train-E5-42-4bbbe6a3/checkpoint-125",
+    "sha256": "7a48dc497abe0c4895182a6b6d0393a494742f20c3bce35bf761cdf8bbe35ebc",
+    "config_sha256": "5d9ea274bc2aa91a6e387af305d65fa7034de3e93bd31300969243fe7d1b92f1",
+    "available": true
+  },
+  "E2-42": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T153419Z-train-E2-42-233e7d5e/checkpoint-125",
+    "sha256": "c3cb09b3a65e55c6065cd0d9ae669e03d5e92a8c63ee2dd7c2c64a94d7ba760d",
+    "config_sha256": "5d9ea274bc2aa91a6e387af305d65fa7034de3e93bd31300969243fe7d1b92f1",
+    "available": true
+  },
+  "E6-123": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T161653Z-train-E6-123-30ec913b/checkpoint-125",
+    "sha256": "7fe35fdc1b0e82270063120dca67b3a2a73197136f7525c36ace285f15767be8",
+    "config_sha256": "5d9ea274bc2aa91a6e387af305d65fa7034de3e93bd31300969243fe7d1b92f1",
+    "available": true
+  },
+  "E5-123": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T162954Z-train-E5-123-07796b15/checkpoint-125",
+    "sha256": "b2e7c43609481fdcc31226c38deb5e462ede2ce18ab7cf3dbc7a22b83bca64a1",
+    "config_sha256": "5d9ea274bc2aa91a6e387af305d65fa7034de3e93bd31300969243fe7d1b92f1",
+    "available": true
+  },
+  "E2-123": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T160606Z-train-E2-123-99750300/checkpoint-125",
+    "sha256": "7f8b7634a3ae0f15fc92da603d00f47e8b33a67045555fd238ae0ca4b3bb5b9e",
+    "config_sha256": "018a2302543f5e723904461fa00eeb7fd0ff6055e91273ee9157116b95e6acb8",
+    "available": true
+  },
+  "E6-2026": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T164921Z-train-E6-2026-daca0514/checkpoint-125",
+    "sha256": "f73c4b6640fcd29bff05ab3c6ee2d2f0e3a0727f9295b258a6aa9bafdb636f0a",
+    "config_sha256": "018a2302543f5e723904461fa00eeb7fd0ff6055e91273ee9157116b95e6acb8",
+    "available": true
+  },
+  "E5-2026": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T170153Z-train-E5-2026-1f8b0eb5/checkpoint-125",
+    "sha256": "86984e8e2e3254554c5a84ff3c3ec68a61901bfab3861a707a8603714a258877",
+    "config_sha256": "018a2302543f5e723904461fa00eeb7fd0ff6055e91273ee9157116b95e6acb8",
+    "available": true
+  },
+  "E2-2026": {
+    "base": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+    "checkpoint": "${OPD_PROJECT}/phase2/runs/20261206T163913Z-train-E2-2026-d321881e/checkpoint-125",
+    "sha256": "50757ead4f2b71003b47b9138af817c4e52ad3b649f2419e2a88805863edee6d",
+    "config_sha256": "5d9ea274bc2aa91a6e387af305d65fa7034de3e93bd31300969243fe7d1b92f1",
+    "available": true
+  }
+}

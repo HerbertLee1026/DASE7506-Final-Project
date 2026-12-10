@@ -1,0 +1,10 @@
+{
+  "verified_token_identical": 200,
+  "batches": [
+    96,
+    96,
+    8
+  ],
+  "weight_sha": "9d27089cf3145207bb80b9ce8f831a7da29b5fb63d570a762449b4e541dbc887",
+  "prediction_sha": "9ef77aaaefccfeeee8f1b71bc87826cb33d540918a7bf905731c4b982dce3264"
+}

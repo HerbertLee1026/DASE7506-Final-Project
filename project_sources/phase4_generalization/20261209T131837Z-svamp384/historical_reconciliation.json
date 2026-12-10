@@ -1,0 +1,18 @@
+{
+  "gsm_original": {
+    "net_correct_by_seed": [
+      4,
+      13,
+      9
+    ],
+    "delta_pp": 4.333333333333333
+  },
+  "explicit": {
+    "net_correct_by_seed": [
+      -5,
+      3,
+      -4
+    ],
+    "delta_pp": -1.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "lock_sha": "ad24a74d73202e88d91b97a6dbbfe65c5116670084051770800498dd1c2642a0",
+  "lock_precedes_first_device_attempt": true,
+  "unique_external_answers": 5800,
+  "unique_new_generation": 3800,
+  "old_answers_reused": 2000,
+  "new_sample_model_instances": 13,
+  "seen_model_instances": 16,
+  "all_external_scores_checked": true,
+  "external_item_scores_checked": 11600,
+  "paired_seed_rows_verified": 90,
+  "complete_inference_batches": 57,
+  "duplicate_keys": 0,
+  "missing_batches": 0
+}

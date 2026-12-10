@@ -1,0 +1,26 @@
+{
+  "path": "${OPD_PROJECT}/phase4_generalization/20261208T163352Z-svamp/SVAMP.json",
+  "source": "https://raw.githubusercontent.com/arkilpatel/SVAMP/refs/heads/main/SVAMP.json",
+  "transport": "author repository, individual raw file",
+  "ref": "main",
+  "commit": "unknown; content pinned by SHA-256",
+  "response_headers": {
+    "ETag": "\"97981af2e93f3d5fe34273cf3f57ed6cdc9ae214c63204138c0d7618a9a64880\"",
+    "Last-Modified": null,
+    "Content-Length": "339970",
+    "Date": "Tue, 08 Dec 2026 16:46:20 GMT"
+  },
+  "downloaded_bytes": 339970,
+  "bytes": 339970,
+  "sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+  "n": 1000,
+  "unique_ids": 1000,
+  "fields": [
+    "Answer",
+    "Body",
+    "Equation",
+    "ID",
+    "Question",
+    "Type"
+  ]
+}

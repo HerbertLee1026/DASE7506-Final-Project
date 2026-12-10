@@ -1,0 +1,36 @@
+{
+  "recorded": "2026-12-09T09:37:59Z",
+  "python": "3.12.13",
+  "os": "Linux-5.10.0-318.0.0.221.oe2203sp4.aarch64-aarch64-with-glibc2.38",
+  "logical_device": 0,
+  "only_training_forward_device": "npu:0",
+  "npu_mapping": "\tNPU ID                         Chip ID                        Chip Logic ID                  Chip Phy-ID                    Chip Name                     \n\t6                              0                              0                              12                             Ascend910\n\t6                              1                              1                              13                             Ascend910\n\t6                              2                              -                              -                              Mcu                           \n",
+  "driver": "Version=25.5.2\nascendhal_version=7.35.23\naicpu_version=1.0\ntdt_version=1.0\nlog_version=1.0\nprof_version=2.0\ndvppkernels_version=1.1\ntsfw_version=1.0\nInnerversion=V100R001C23SPC007B221\ncompatible_version=[V100R001C19],[V100R001C20],[V100R001C21],[V100R001C22],[V100R001C23]\ncompatible_version_fw=[7.0.0,8.9.9]\npackage_version=25.5.2\n",
+  "cann": "/usr/local/Ascend/cann-9.1.0",
+  "software": {
+    "torch": "2.12.0+cpu",
+    "torch_npu": "2.12.0",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "safetensors": "0.8.0",
+    "numpy": "2.2.6",
+    "pyarrow": "20.0.0",
+    "dulwich": "0.22.8"
+  },
+  "phase2_git": "7faf1a53abb5110f51b8aabc618ea219ea7df1be",
+  "phase1_git": "8c0396971e0ab7ac58a18b1c61950e5dac38ed2b",
+  "training_functions": {
+    "phase2/engine.py": "2d9db2e930b2a4c84fd866d90f769d14eb099009bc539e632282f4ebfcb0deab",
+    "phase2/common.py": "091137b4168e6a3178b74b6e93822027692d87dedcc9ded51cb2a6c2922fb86f",
+    "opd/experiment.py": "0e1b866531641a9fab8a9cfb614d54a036a4ffbe90a2363f834efb1c2d37c251",
+    "opd/model.py": "40926aa3138b8e7fe09afe53f5a462bf46c12217c7f38117666c90972ce35412",
+    "opd/loss.py": "2dadedb4699c07a40ca633a81bf94ad585eabad0f96039a5007cc2e5e051609c",
+    "opd/data.py": "bca3f50ffbac6c3a8ce9c0a8bd320462f19599083eaef7270c0aa31a72e65d43",
+    "phase2_length384/20261209T091620Z-gsm8k/train384.py": "9f917145b334d5e1950b8829307fc25a71cbf0ba3f872f24ad8926b047267181"
+  },
+  "io_paths": {
+    "dataset": "${GSM8K_ROOT}",
+    "evaluation_lock": "d585cd0abf3dbd6f2b7a0a371ca3808e2a80b24b13e99a840b3fd96a9b80211f",
+    "artifacts": "${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k"
+  }
+}

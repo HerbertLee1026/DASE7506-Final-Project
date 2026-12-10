@@ -1,0 +1,37 @@
+{
+  "npu_wall_s": 860.5447415609378,
+  "npu_hours": 0.2390402059891494,
+  "worker_attempts": 1,
+  "device_count": 1,
+  "device_budget_s": 1800,
+  "peak_allocated_bytes": 2010085888,
+  "expected_model_sample_instances": 19,
+  "complete_new_instance_evaluations": 19,
+  "new_predictions": 3800,
+  "reused_svamp_predictions": 2000,
+  "unique_svamp_predictions": 5800,
+  "scored_predictions_per_column": 5800,
+  "new_training_steps": 0,
+  "download_bytes": 0,
+  "official_gsm_test_access": 0,
+  "independent_gsm_holdout_access": 0,
+  "device_runtime": {
+    "device": "Ascend910_9382",
+    "logical": 0,
+    "physical": "\tNPU ID                         Chip ID                        Chip Logic ID                  Chip Phy-ID                    Chip Name                     \n\t6                              0                              0                              12                             Ascend910\n\t6                              1                              1                              13                             Ascend910\n\t6                              2                              -                              -                              Mcu                           \n",
+    "torch": "2.12.0+cpu",
+    "torch_npu": "2.12.0",
+    "CANN": "/usr/local/Ascend/cann-9.1.0"
+  },
+  "start_usage": {
+    "allocated": 479232,
+    "logical": 154622
+  },
+  "source_sha": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+  "lock_sha": "ad24a74d73202e88d91b97a6dbbfe65c5116670084051770800498dd1c2642a0",
+  "predictions_sha": "06cb8f97a6245fd04e17bf5949dad7974a4c4e7799311c2aa4d6fc18b2c9d948",
+  "end_usage": {
+    "allocated": 6602752,
+    "logical": 2874422
+  }
+}

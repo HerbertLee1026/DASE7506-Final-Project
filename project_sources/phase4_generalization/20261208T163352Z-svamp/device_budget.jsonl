@@ -1,0 +1,4 @@
+{"event": "begin", "id": "9df9e363bc", "wall": 1796748078.9587607, "remaining_s": 1800}
+{"event": "end", "id": "9df9e363bc", "elapsed_s": 452.2632688190788, "exit": 1, "why": null, "log": "worker-9df9e363bc.log"}
+{"event": "begin", "id": "6776bff77d", "wall": 1796748594.9050505, "remaining_s": 1347.7367311809212}
+{"event": "end", "id": "6776bff77d", "elapsed_s": 26.05210797395557, "exit": 0, "why": null, "log": "worker-6776bff77d.log"}

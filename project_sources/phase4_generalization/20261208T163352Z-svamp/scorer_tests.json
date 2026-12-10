@@ -1,0 +1,236 @@
+[
+  {
+    "completion": "#### 18",
+    "raw_gold": "18.0",
+    "adapted": "#### 18",
+    "expected": [
+      "18",
+      true,
+      "18",
+      true
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": "18",
+        "correct": true
+      },
+      "explicit": {
+        "value": "18",
+        "correct": true,
+        "span": [
+          0,
+          7
+        ],
+        "reason": null,
+        "fragment": "#### 18"
+      }
+    }
+  },
+  {
+    "completion": "#### 18.0",
+    "raw_gold": "18",
+    "adapted": "#### 18",
+    "expected": [
+      "18.0",
+      false,
+      "18",
+      true
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": "18.0",
+        "correct": false
+      },
+      "explicit": {
+        "value": "18",
+        "correct": true,
+        "span": [
+          0,
+          9
+        ],
+        "reason": null,
+        "fragment": "#### 18.0"
+      }
+    }
+  },
+  {
+    "completion": "#### 0.5",
+    "raw_gold": "0.50",
+    "adapted": "#### 0.5",
+    "expected": [
+      "0.5",
+      true,
+      "1/2",
+      true
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": "0.5",
+        "correct": true
+      },
+      "explicit": {
+        "value": "1/2",
+        "correct": true,
+        "span": [
+          0,
+          8
+        ],
+        "reason": null,
+        "fragment": "#### 0.5"
+      }
+    }
+  },
+  {
+    "completion": "#### -2.75",
+    "raw_gold": "-2.750",
+    "adapted": "#### -2.75",
+    "expected": [
+      "-2.75",
+      true,
+      "-11/4",
+      true
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": "-2.75",
+        "correct": true
+      },
+      "explicit": {
+        "value": "-11/4",
+        "correct": true,
+        "span": [
+          0,
+          10
+        ],
+        "reason": null,
+        "fragment": "#### -2.75"
+      }
+    }
+  },
+  {
+    "completion": "Result: \\boxed{27}.",
+    "raw_gold": "27",
+    "adapted": "#### 27",
+    "expected": [
+      null,
+      false,
+      "27",
+      true
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": null,
+        "correct": false
+      },
+      "explicit": {
+        "value": "27",
+        "correct": true,
+        "span": [
+          8,
+          18
+        ],
+        "reason": null,
+        "fragment": "\\boxed{27}"
+      }
+    }
+  },
+  {
+    "completion": "Stage 2 involved 11 crates.",
+    "raw_gold": "11",
+    "adapted": "#### 11",
+    "expected": [
+      null,
+      false,
+      null,
+      false
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": null,
+        "correct": false
+      },
+      "explicit": {
+        "value": null,
+        "correct": false,
+        "span": null,
+        "reason": "no_explicit_final",
+        "fragment": null
+      }
+    }
+  },
+  {
+    "completion": "#### 9\n#### 13",
+    "raw_gold": "9",
+    "adapted": "#### 9",
+    "expected": [
+      "9",
+      true,
+      null,
+      false
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": "9",
+        "correct": true
+      },
+      "explicit": {
+        "value": null,
+        "correct": false,
+        "span": null,
+        "reason": "conflicting_explicit_values",
+        "fragment": null
+      }
+    }
+  },
+  {
+    "completion": "",
+    "raw_gold": "0",
+    "adapted": "#### 0",
+    "expected": [
+      null,
+      false,
+      null,
+      false
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": null,
+        "correct": false
+      },
+      "explicit": {
+        "value": null,
+        "correct": false,
+        "span": null,
+        "reason": "no_explicit_final",
+        "fragment": null
+      }
+    }
+  },
+  {
+    "completion": "#### 0",
+    "raw_gold": "-0.00",
+    "adapted": "#### 0",
+    "expected": [
+      "0",
+      true,
+      "0",
+      true
+    ],
+    "actual": {
+      "gsm_original": {
+        "value": "0",
+        "correct": true
+      },
+      "explicit": {
+        "value": "0",
+        "correct": true,
+        "span": [
+          0,
+          6
+        ],
+        "reason": null,
+        "fragment": "#### 0"
+      }
+    }
+  }
+]

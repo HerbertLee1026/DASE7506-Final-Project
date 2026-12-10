@@ -1,0 +1,73 @@
+{
+  "input": {
+    "ID": "CANARY_ID_849",
+    "Body": "A crate holds four orange tiles.",
+    "Question": "How many orange tiles are in the crate?",
+    "Equation": "CANARY_EQUATION_219",
+    "Type": "CANARY_TYPE_373",
+    "Answer": "874611"
+  },
+  "actual_messages": [
+    {
+      "role": "system",
+      "content": "Solve the math problem step by step. End with a separate line in the form #### <number>."
+    },
+    {
+      "role": "user",
+      "content": "A crate holds four orange tiles.\nHow many orange tiles are in the crate?"
+    }
+  ],
+  "actual_rendered": "<|im_start|>system\nSolve the math problem step by step. End with a separate line in the form #### <number>.<|im_end|>\n<|im_start|>user\nA crate holds four orange tiles.\nHow many orange tiles are in the crate?<|im_end|>\n<|im_start|>assistant\n",
+  "input_ids": [
+    151644,
+    8948,
+    198,
+    50,
+    3948,
+    279,
+    6888,
+    3491,
+    3019,
+    553,
+    3019,
+    13,
+    3972,
+    448,
+    264,
+    8651,
+    1555,
+    304,
+    279,
+    1352,
+    26274,
+    366,
+    4082,
+    14276,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    32,
+    17717,
+    9982,
+    3040,
+    18575,
+    20493,
+    624,
+    4340,
+    1657,
+    18575,
+    20493,
+    525,
+    304,
+    279,
+    17717,
+    30,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ]
+}

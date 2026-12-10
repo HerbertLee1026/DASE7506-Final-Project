@@ -1,0 +1,25 @@
+{
+  "stage": "disk monitor",
+  "error": "FileNotFoundError: [Errno 2] svamp_predictions.jsonl.gz.tmp",
+  "observed_trace": [
+    "budget4.py:25 guard()",
+    "common4.py:30 space()",
+    "common4.py:28 p.lstat() after rglob() while archive tmp was atomically renamed"
+  ],
+  "impact": "First budget worker terminated after committing 1992 unique rows; in-flight final batch cannot be confirmed. Resume only the final eight IDs, keeping 96+96+8 layout. All device time counts.",
+  "pre_retry_sha256": "f1d8102374f32c619a78d9afbe1b514a230977b0fddff4f07569d857c878a204",
+  "pre_retry_count": 1992,
+  "affected_instance": "E2-2026",
+  "missing_ids": [
+    "chal-937",
+    "chal-5",
+    "chal-243",
+    "chal-916",
+    "chal-1000",
+    "chal-764",
+    "chal-761",
+    "chal-936"
+  ],
+  "elapsed_first_attempt_s": 452.2632688190788,
+  "pre_retry_uncompressed_sha256": "ee10a9b3da095971ff0bc86326dc93671c711de04c33ff60e8303420e6247f8f"
+}

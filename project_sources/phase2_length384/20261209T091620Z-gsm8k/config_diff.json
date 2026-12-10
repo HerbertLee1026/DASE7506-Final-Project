@@ -1,0 +1,47 @@
+{
+  "training_changes": [
+    {
+      "key": "phase2.engine.PLAN.rollout_max",
+      "old": 96,
+      "new": 384,
+      "unit": "new response tokens, includes first EOS"
+    }
+  ],
+  "training_preserved": [
+    "student",
+    "teacher",
+    "LoRA initialization and targets",
+    "seed-specific question order",
+    "temperature",
+    "top_p",
+    "top_k",
+    "BF16 eager",
+    "FP32 full-vocabulary reverse KL",
+    "response-token mean",
+    "batch of 8",
+    "125 AdamW updates"
+  ],
+  "validation": {
+    "template_lock": "d585cd0abf3dbd6f2b7a0a371ca3808e2a80b24b13e99a840b3fd96a9b80211f",
+    "prompt_sha": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "layout": [
+      96,
+      96,
+      8
+    ],
+    "max_new_tokens": 512,
+    "score": [
+      "gsm_original",
+      "explicit",
+      "historical"
+    ],
+    "comparison": "Use 3A validation columns from same saved output; the original strict score remains available"
+  },
+  "observability_changes": [
+    "pre/post-update LoRA digests",
+    "first-batch suffix loss and gradients",
+    "live versus fresh-reload validation token replay"
+  ],
+  "historical_plan": "3d03b2549147348b2e06066bd1c925b2d1fa48cee9aa6d8701c7700e8adb1ef7",
+  "new_effective_config": "f3ccaba948e8563f2c84c2dba7bbf333809f3d0ea1bb7eb0901f925cada2c30a"
+}

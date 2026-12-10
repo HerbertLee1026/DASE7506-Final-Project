@@ -1,0 +1,21 @@
+experiment: P4-SVAMP-200
+parent_audit: 20261207T123632Z-gsm8k
+parent_lock: d585cd0abf3dbd6f2b7a0a371ca3808e2a80b24b13e99a840b3fd96a9b80211f
+primary: gsm_original
+sensitivity: explicit
+question_input: "Body.strip() + newline + Question.strip(); pass this alone as the only user message"
+system: Solve the math problem step by step. End with a separate line in the form #### <number>.
+eligibility: "Nonblank string ID, Body and Question; finite decimal Answer. Official source must have 1000 distinct ID records, all expected fields. Conflicting source IDs fail provenance."
+normalization: "For exact text overlap only: NFKC, casefold, collapse whitespace over full Body+Question or whole GSM question. No fuzzy matching."
+deduplication: "Group by normalized full text; exclude all copies of conflicting gold; otherwise keep lexicographically smallest ID. Remove exact normalized overlap with the project's 1000 GSM training questions. Shared Body alone is allowed."
+sampling: "Sort eligible retained records on raw string ID by Python Unicode code point order; random.Random(42).sample(sorted_IDs, 200); preserve draw order."
+gold: "JSON parse with Decimal; format finite values in fixed point, trim redundant fractional zeros and empty dot, canonical zero=0. No prediction normalization for GSM8K original."
+scoring: "Use original extract_answer/is_correct on completion and canonical marked gold; call frozen explicit(text) and numeric(gold) for exact equality."
+instance_order: [E0-42, E6-42, E5-42, E2-42, E6-123, E5-123, E2-123, E6-2026, E5-2026, E2-2026]
+decode: "3A 0-shot, local 0.5B tokenizer/template, greedy, BF16 eager, 96+96+8 left-padded, max_new_tokens=512, no stop strings; first EOS included; decode completion only."
+resume: "Commit each entire batch atomically, verify lock, instance, ID order and size. No partial batch requests. Consolidate only committed batches."
+gates: "Single logical NPU 0. Cumulative 1800s including child startup, loads and retries. Initial projection uses historical wall intervals. After each seed use remaining time and storage only: compare with 1.25 x observed average completed instance time x next seed available instances + 45s; never shorten responses."
+storage: "104857600 bytes persistent limit; guard physical and logical use plus a 4 MiB reserve; compact final gzip JSONL, no logits/traces."
+stats: "Within each dataset only. Paired item differences second minus reference, RNG 731908, 4000 bootstrap draws, percentile CI. Aggregate across seeds by equal weight; sample SD (n-1); when complete, average within each item before bootstrap to preserve shared E0 and common item draws."
+domains: "GSM8K new_validation from 3A only; SVAMP sample. No official GSM test or sealed holdout data or predictions."
+

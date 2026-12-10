@@ -1,0 +1,7 @@
+role,column,n,parsed96,parsed384,newly_parsed,lost_parse,correct96,correct384,wins,losses,eos_by_96,early_eos_before_384,hit384,eos_at384
+student,gsm_original,200,7,12,5,0,0,0,0,0,15,157,43,0
+student,explicit,200,3,49,46,0,0,26,26,0,15,157,43,0
+student,historical,200,0,0,0,0,0,0,0,0,15,157,43,0
+teacher,gsm_original,200,17,87,70,0,2,28,26,0,27,189,11,0
+teacher,explicit,200,9,70,61,0,2,32,30,0,27,189,11,0
+teacher,historical,200,6,58,52,0,1,25,24,0,27,189,11,0

@@ -1,0 +1,21 @@
+{
+  "validation": {
+    "n": 200,
+    "correct": 36,
+    "parsed": 58
+  },
+  "steps": 125,
+  "train_tokens": 257770,
+  "rollout_tokens": 257770,
+  "physical_train_s": 1682.878565731924,
+  "shared_generation_s": 0.0,
+  "standalone_train_s": 1682.878565731924,
+  "load_s": 2.0058035568799824,
+  "peak_train_b": 26202046976,
+  "initial_adapter": "0abae5da08da7ee971b2824950e15e2970256c40f1ee95dc61b4ea1484e8a203",
+  "checkpoint": "checkpoint-125",
+  "adapter_sha": "5f6923be052f9ad790dbc562105d53373600502bb5246d8c653dd69bf32fe234",
+  "reload_delta": 0.0,
+  "trajectory_hash": "c3c347aa1beaad1c5fb7b4260efc86378be1809cd554ce54c6f478b947bef650",
+  "source_id": null
+}

@@ -1,45 +1,117 @@
-# GSM8K 蒸馏到 SVAMP：Qwen2.5 在昇腾上的 OPD 实验
+# Does On-Policy Distillation Improve Mathematical Reasoning or Fit Answer Format?
 
-本仓库供课程项目组核查训练权重与复现实验。学生为 Qwen2.5-0.5B-Instruct，教师为 Qwen2.5-1.5B-Instruct。Phase 2 比较训练回答上限 96 与 384，评估均为最多 512 个新增 token。每个正式训练组使用 1,000 道题、125 次更新，结果固定取末步。
+**DASE7506 Final Project Repository** · [Paper LaTeX Source](paper/main.tex) · [Step-125 LoRA Checkpoints](adapters/) · [Model Index & SHA-256](models.csv)
 
-**先看 [最终报告](phase5_report.md) 和 [逐种子配对主表](tables/main_table.csv)。** 对新锁定的 200 道 SVAMP，E6-384 相对原学生在两个评分口径下分别提升 17.33 和 8.83 个百分点。与同长度的固定轨迹 E5-384 相比，差值为 1.83 和 2.67 个百分点，两个题号配对 95% 区间均包含零。
+This repository contains the complete source code, configurations, LoRA checkpoints, frozen evaluation datasets, archived model completions, and manual audit records for our DASE7506 final project studying reverse-KL on-policy distillation (`Qwen2.5-0.5B-Instruct` student from a frozen `Qwen2.5-1.5B-Instruct` teacher on GSM8K).
 
-## 检查训练后的模型
+---
 
-[模型索引](models.csv) 列出全部 21 份第 125 步 LoRA 的组别、种子、相对目录、基座 revision 和文件 SHA-256。三个种子均为 42、123、2026。
+## 1. Quick Start: Reproduce All 7 Paper Tables on CPU (< 5 Seconds)
 
-| 训练组 | 适配器数量 | 目录示例 |
-|---|---:|---|
-| E2-SFT、E3 Sequence KD、E4 Offline Logit KD | 各 3 | [E2-SFT · 42](adapters/E2-0-42) |
-| E5 固定学生轨迹，训练上限 96 / 384 | 各 3 | [E5-96 · 42](adapters/E5-96-42) · [E5-384 · 42](adapters/E5-384-42) |
-| E6 在线 OPD，训练上限 96 / 384 | 各 3 | [E6-96 · 42](adapters/E6-96-42) · [E6-384 · 42](adapters/E6-384-42) |
+An evaluation agent can reproduce and verify **every table and confidence interval in the paper** directly from the stored model completions on any CPU machine without GPUs/NPUs or external downloads.
 
-在仓库根目录检查全部权重，第一条命令只需 Python 3.11+ 标准库。第二条在已有 PyTorch、Transformers、PEFT、safetensors 环境中，从本地原学生基座加载一个适配器，并与磁盘中全部适配器张量逐个比对。设置 QWEN_STUDENT 为你机器上该版本原始权重的目录。
+### Dependencies & Versions (CPU Replay & Verification)
+
+- **Python**: `3.11` or `3.12`
+- **NumPy**: `2.2.6` (statistical reference environment; `>=2.0` supported)
 
 ```bash
+pip install numpy==2.2.6
+```
+
+### Exact Commands to Reproduce the Main Results
+
+Run the following four commands from the repository root:
+
+```bash
+# 1. Verify SHA-256 digests of all archived Phase 1-5 files
+python3 -B verify_package.py
+
+# 2. Re-score all 10,400 archived GSM8K dev & SVAMP completions and recompute bootstrap CIs
+python3 -B replay.py --out recomputed
+python3 -B verify_package.py --compare recomputed
+
+# 3. Reproduce and verify all 7 tables (Tables I-VII) and headline numbers in paper/main.tex
+python3 -B reproduce_paper_tables.py
+```
+
+`reproduce_paper_tables.py` recomputes and asserts exact agreement for:
+- **Table I (`tab:counts`)**: Correct final answers out of 200 on `GSM8K dev`, `SVAMP seen`, and `SVAMP new` across all four student conditions (`Untouched`, `On-policy distillation`, `Fixed trajectory`, `Gold-answer SFT`) under both frozen scorers (`Orig.` and `Expl.`).
+- **Table II (`tab:deltas`)**: Paired percentage-point differences and 4,000-resample question-paired 95% bootstrap intervals (`default_rng(731908)`).
+- **Table III (`tab:split`)**: 2x2 agreement and split between the original `####` string extractor and the explicit numeric rule.
+- **Table IV (`tab:types`)**: Explicit-rule accuracy on locked `SVAMP new` broken down by arithmetic operation (`Subtraction`, `Addition`, `Common-Division`, `Multiplication`).
+- **Table V (`tab:math`)**: Paired differences and 95% intervals on the locked 200-item `MATH` subset (`opd_fill/math_lock.json` and `opd_fill/out/math_*.jsonl`).
+- **Tables VI & VII (`tab:audit`, `tab:hand`)**: Blind manual step-validity audit (40 items, 120 traces) and 100-item committed final-number audit (`opd_fill/audit/`).
+
+---
+
+## 2. Repository Structure & Checkpoints
+
+| Path | Description |
+|---|---|
+| [`reproduce_paper_tables.py`](reproduce_paper_tables.py) | One-command CPU script that reproduces and asserts all 7 tables in the paper. |
+| [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) | IEEE conference paper LaTeX source and bibliography. |
+| [`paper/audit_sample.json`](paper/audit_sample.json) | Pre-specified 20 GSM8K + 20 SVAMP item IDs locked before manual step auditing. |
+| [`adapters/`](adapters/) | All 21 step-125 LoRA checkpoints (`adapter_config.json` and `adapter_model.safetensors`), including `E6-384-{42,123,2026}` (on-policy), `E5-384-{42,123,2026}` (fixed trajectory), and `E2-0-{42,123,2026}` (gold-answer SFT). |
+| [`models.csv`](models.csv) | Full checkpoint registry with base model revisions and SHA-256 digests. |
+| [`scorers/gsm_original_core.py`](scorers/gsm_original_core.py), [`scorers/scoring.py`](scorers/scoring.py) | Frozen implementations of the original `####` string scorer and the format-tolerant explicit numeric scorer. |
+| [`inputs/order.json`](inputs/order.json), [`inputs/SVAMP.json`](inputs/SVAMP.json) | Frozen evaluation item orders and local SVAMP dataset copy. |
+| [`predictions/gsm8k_dev.jsonl.gz`](predictions/gsm8k_dev.jsonl.gz), [`predictions/svamp.jsonl.gz`](predictions/svamp.jsonl.gz) | Archived completions, token IDs, and per-item scores on GSM8K dev (4,600 rows) and SVAMP (5,800 rows). |
+| [`opd_fill/math_lock.json`](opd_fill/math_lock.json) | Frozen 200-problem MATH test subset (`default_rng(42).choice(5000, size=200, replace=False)`). |
+| [`opd_fill/out/`](opd_fill/out/) | Greedy 512-token completions and scores on the locked 200 MATH items (`E0-0-42`, `E1-0-42`, `E6-384-{42,123,2026}`, `E2-0-{42,123,2026}`) and teacher SVAMP runs. |
+| [`opd_fill/audit/`](opd_fill/audit/) | Blind A/B/C audit sheets (`blind.md`, `wave2/part*.md`), randomization keys, labels, and unblinding scripts for Tables VI and VII. |
+| [`project_sources/`](project_sources/) | Full training and evaluation source code (`opd/`, `phase2/`, `phase2_length384/`, `phase3a/`, `phase4_generalization/`) and frozen YAML/JSON configs. |
+| [`evidence/`](evidence/) | Training logs (`formal_training.zip`), exact training commands (`commands.csv`), and hardware environment manifests. |
+
+---
+
+## 3. Verifying Checkpoints & Rerunning Model Inference (GPU / NPU)
+
+### Base Models & Data
+
+- **Student Base Model**: `Qwen/Qwen2.5-0.5B-Instruct` (revision `7ae557604adf67be50417f59c2c2f167def9a775`, `model.safetensors` SHA-256: `fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe`)
+- **Teacher Base Model**: `Qwen/Qwen2.5-1.5B-Instruct` (revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`, `model.safetensors` SHA-256: `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee`)
+- **MATH Benchmark**: `EleutherAI/hendrycks_math` (test split; locked 200 items in `opd_fill/math_lock.json`)
+
+### Checkpoint Integrity Verification
+
+```bash
+# Verify all 21 LoRA adapter SHA-256 digests (requires only Python standard library)
 python3 -B check_adapter.py
+
+# Optional: verify loading an adapter onto the local student base model
 python3 -B check_adapter.py --instance E6-384-42 --base "$QWEN_STUDENT"
 ```
 
-## 不使用模型或 NPU，复算报告主表
+### Rerunning Locked MATH Evaluation on a CUDA GPU
 
-使用 Python 3.11+ 和 NumPy（原统计环境 2.2.6）。解压或克隆后，在仓库根目录运行：
+Dependencies for GPU decoding (`opd_fill/run_fill.py`):
+- `torch==2.7.0+cu128`
+- `transformers==4.57.6`
+- `peft==0.15.2`
+- `numpy==2.2.6`
+- `pyarrow` / `huggingface_hub` (only if downloading models/data from Hugging Face)
 
 ```bash
-python3 -B verify_package.py
-python3 -B replay.py --out recomputed
-python3 -B verify_package.py --compare recomputed
+cd opd_fill
+# 1. Download exact student/teacher revisions into opd_fill/models/
+python3 -B download_models.py
+
+# 2. Run greedy 512-token evaluation on the locked 200 MATH items (links adapters from ../adapters)
+ln -sfn ../adapters adapters
+python3 -B run_fill.py --gpu 0 --instances E0-0-42,E1-0-42,E6-384-42,E6-384-123,E6-384-2026,E2-0-42,E2-0-123,E2-0-2026 --tasks math --batch 8
+
+# 3. Recompute paired bootstrap intervals on MATH
+python3 -B summarize_fill.py
 ```
 
-输入是 [4,600 份 GSM8K 开发回答](predictions/gsm8k_dev.jsonl.gz) 和 [5,800 份 SVAMP 回答](predictions/svamp.jsonl.gz)。脚本重新提取模型答案、核对 20,800 个评分判定并重建配对区间。GSM8K 500 道独立保留题继续封存；历史官方测试只引用原始汇总。
+### Rerunning GSM8K Dev / SVAMP Inference & Training
 
-## 实验代码、日志与运行条件
+The archived GSM8K and SVAMP student runs were executed on Ascend 910B2 NPUs (`torch==2.5.1`, `torch_npu==2.5.1.post1.dev20250528`, `transformers==4.51.3`, `peft==0.15.2`, `numpy==2.2.6`; full manifest in [`project_sources/phase2_length384/20261209T091620Z-gsm8k/environment.json`](project_sources/phase2_length384/20261209T091620Z-gsm8k/environment.json)).
 
-- [Phase 1–4 源码与冻结配置](project_sources/) · [阶段报告](reports/) · [训练命令及 Git 版本](evidence/commands.csv) · [环境版本](project_sources/phase2_length384/20261209T091620Z-gsm8k/environment.json)。
-- [21 组正式训练日志](evidence/formal_training.zip) 包括步数、loss、有效 token、时间、显存采样、原始轨迹或其来源引用。E4 复用同种子 E3 轨迹。[逐文件索引](evidence/training_artifact_index.csv) 同时给出原始与公开版哈希。[训练前长度探针](evidence/length_probe.zip)。
-- [Phase 5 原复现说明](REPRODUCE_PHASE5.md) 记录原机执行顺序。公开版以环境变量占位符代替个人存储路径；各适配器配置的基座字段改为官方模型 ID，权重文件与原实验逐字节一致。[原材料与公开副本哈希对照](evidence/source_correspondence.csv)。移机从头训练需要准备本地基座、GSM8K 训练数据、原目录依赖和相应 Ascend/CANN 环境。精确复算表格可直接用上述 CPU 命令。
-- 若需在已授权的单张昇腾卡重跑**开发验证或已见 SVAMP**，可用 `python3 -B review_inference.py --dataset gsm8k-dev --instance E6-384-42 --base "$QWEN_STUDENT" --out my_dev_run.jsonl`。输出逐题 token 与归档的一致性及两列得分，保留原 96+96+8 批布局。该便携入口复用原生成函数；异机数值一致性须以实际重跑为准。
-- [失败及跳过记录](evidence/failure_register.csv) · [原始数据、基础模型与第三方代码来源](notices/README.md)。
+```bash
+# Portable single-accelerator evaluation entry point for GSM8K dev or SVAMP seen
+python3 -B review_inference.py --dataset gsm8k-dev --instance E6-384-42 --base "$QWEN_STUDENT" --out my_dev_run.jsonl
+```
 
-原机训练和评估文件中的绝对路径适用于原平台。公开材料保留实验编号、模型和数据哈希、题号与顺序。完整基座、优化器续训状态、全词表 logits、运行缓存、私有评审表均未随仓库分发。
-
+Full step-by-step provenance for the original Ascend training runs (`project_sources/phase2_length384/20261209T091620Z-gsm8k/train384.py`) and exact command lines are archived in [`REPRODUCE_PHASE5.md`](REPRODUCE_PHASE5.md) and [`evidence/commands.csv`](evidence/commands.csv).

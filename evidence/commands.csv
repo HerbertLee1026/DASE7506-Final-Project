@@ -1,0 +1,26 @@
+id,stage,instance,cwd,command,git
+20261206T153419Z-train-E2-42-233e7d5e,training + final validation,E2-0-42,${OPD_PROJECT},bash scripts/run -m phase2.engine train E2 42,a5d9c0c351be2460f1ccc0d2b7fbca0d6938e44d
+20261206T153552Z-train-E3-42-e44af1e9,training + final validation,E3-96-42,${OPD_PROJECT},bash scripts/run -m phase2.engine train E3 42,a5d9c0c351be2460f1ccc0d2b7fbca0d6938e44d
+20261206T154440Z-train-E6-42-9fae3c6f,training + final validation,E6-96-42,${OPD_PROJECT},bash scripts/run -m phase2.engine train E6 42,3cf9cb3edce4537070e5932b38214aede0ecef95
+20261206T155330Z-train-E4-42-f8784f09,training + final validation,E4-96-42,${OPD_PROJECT},bash scripts/run -m phase2.engine train E4 42,6321f3862e1f0fadb9c687ca5f0d51376c60399c
+20261206T155638Z-train-E5-42-4bbbe6a3,training + final validation,E5-96-42,${OPD_PROJECT},bash scripts/run -m phase2.engine train E5 42,6df7423d3ad186943decd47e5585848861506e54
+20261206T160606Z-train-E2-123-99750300,training + final validation,E2-0-123,${OPD_PROJECT},bash scripts/run -m phase2.engine train E2 123,89b9d5f486742cc66875650228ecb162c911f993
+20261206T160748Z-train-E3-123-e6ea1ebf,training + final validation,E3-96-123,${OPD_PROJECT},bash scripts/run -m phase2.engine train E3 123,89b9d5f486742cc66875650228ecb162c911f993
+20261206T161653Z-train-E6-123-30ec913b,training + final validation,E6-96-123,${OPD_PROJECT},bash scripts/run -m phase2.engine train E6 123,6e24883a6dad17e5115de5960e114ae47abed314
+20261206T162638Z-train-E4-123-f9369bd5,training + final validation,E4-96-123,${OPD_PROJECT},bash scripts/run -m phase2.engine train E4 123,6e24883a6dad17e5115de5960e114ae47abed314
+20261206T162954Z-train-E5-123-07796b15,training + final validation,E5-96-123,${OPD_PROJECT},bash scripts/run -m phase2.engine train E5 123,6e24883a6dad17e5115de5960e114ae47abed314
+20261206T163913Z-train-E2-2026-d321881e,training + final validation,E2-0-2026,${OPD_PROJECT},bash scripts/run -m phase2.engine train E2 2026,b61789f41eb9a030e6116d16167fbca7a2e9814a
+20261206T164046Z-train-E3-2026-323278ee,training + final validation,E3-96-2026,${OPD_PROJECT},bash scripts/run -m phase2.engine train E3 2026,b61789f41eb9a030e6116d16167fbca7a2e9814a
+20261206T164921Z-train-E6-2026-daca0514,training + final validation,E6-96-2026,${OPD_PROJECT},bash scripts/run -m phase2.engine train E6 2026,11ba4b4f20a87c56536cf058d97aabc0684d382e
+20261206T165853Z-train-E4-2026-05e72a7d,training + final validation,E4-96-2026,${OPD_PROJECT},bash scripts/run -m phase2.engine train E4 2026,11ba4b4f20a87c56536cf058d97aabc0684d382e
+20261206T170153Z-train-E5-2026-1f8b0eb5,training + final validation,E5-96-2026,${OPD_PROJECT},bash scripts/run -m phase2.engine train E5 2026,11ba4b4f20a87c56536cf058d97aabc0684d382e
+E6-384-42-f68171a5,training + final validation,E6-384-42,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k,bash run train384.py E6 42 ${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/runs/E6-384-42-f68171a5,7faf1a53abb5110f51b8aabc618ea219ea7df1be
+E5-384-42-753c9578,training + final validation,E5-384-42,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k,bash run train384.py E5 42 ${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/runs/E5-384-42-753c9578,7faf1a53abb5110f51b8aabc618ea219ea7df1be
+E6-384-123-dad1d95f,training + final validation,E6-384-123,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k,bash run train384.py E6 123 ${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/runs/E6-384-123-dad1d95f,7faf1a53abb5110f51b8aabc618ea219ea7df1be
+E5-384-123-66999bc4,training + final validation,E5-384-123,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k,bash run train384.py E5 123 ${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/runs/E5-384-123-66999bc4,7faf1a53abb5110f51b8aabc618ea219ea7df1be
+E6-384-2026-b32fe0c1,training + final validation,E6-384-2026,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k,bash run train384.py E6 2026 ${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/runs/E6-384-2026-b32fe0c1,7faf1a53abb5110f51b8aabc618ea219ea7df1be
+E5-384-2026-b5885635,training + final validation,E5-384-2026,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k,bash run train384.py E5 2026 ${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/runs/E5-384-2026-b5885635,7faf1a53abb5110f51b8aabc618ea219ea7df1be
+20261207T123632Z-gsm8k,historical GSM validation,roster,${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k,python3 -B budget.py formal,by file hashes
+20261208T163352Z-svamp,historical SVAMP validation,roster,${OPD_PROJECT}/phase4_generalization/20261208T163352Z-svamp,python3 -B budget4.py,by file hashes
+20261209T131837Z-svamp384,new SVAMP validation,roster,${OPD_PROJECT}/phase4_generalization/20261209T131837Z-svamp384,python3 -B controller.py,by file hashes
+20261209T125827Z-gsm8k,CPU evaluation reconciliation,roster,${OPD_PROJECT}/phase3ab_length384/20261209T125827Z-gsm8k,bash reproduce.sh,by file hashes

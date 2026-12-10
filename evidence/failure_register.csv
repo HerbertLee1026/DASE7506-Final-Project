@@ -1,0 +1,14 @@
+stage,status,scope,detail,source
+3A original,recovered-before-device-load,all,"syntax error in diagnostic log field, zero generated | renamed duplicate keyword and checked compilation; successful retry in logs/probe-02.log",${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv
+3A original,pending,60 sampled outputs,"human agreement, false accepts and misses unknown | two human raters independently return worksheets, then adjudicate",${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv
+3A original,skipped,E0/E1 and adapters,cross-backend numerical drift unverified | explicit existing authorization for CPU checkpoint inference plus available RAM,${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv
+3A original,partially identifiable,Qwen instruct public table,"cannot attribute published gap to single factor | original evaluation version, input, decoding and scoring receipt",${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv
+3A original,reserved by design,official historical test and 500 holdout,no new test-side inference or assessment | separate future decision for holdout after protocol confirmation,${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv
+3A/B length384,recovered,离线审计脚本联调,首次完成逐题核对后汇总模块尚未写入，Python 在导入 comparisons 时退出；影响临时输出，本次纳入的原始预测及分数均未改变,${OPD_PROJECT}/phase3ab_length384/20261209T125827Z-gsm8k/execution_events.csv
+3A/B length384,passed,离线审计复算,补齐比较与报告模块后从原始输入完整复算；三列对账零差异，新增训练与模型推理均为零,${OPD_PROJECT}/phase3ab_length384/20261209T125827Z-gsm8k/execution_events.csv
+4 original,recovered,historical 200 SVAMP,"First budget worker terminated after committing 1992 unique rows; in-flight final batch cannot be confirmed. Resume only the final eight IDs, keeping 96+96+8 layout. All device time counts.",${OPD_PROJECT}/phase4_generalization/20261208T163352Z-svamp/recovery.json
+2 length384,zero recorded failures,formal rows,阶段失败表只有表头。,${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/failures.csv
+3A/B length384 data,zero recorded failures,formal rows,阶段失败表只有表头。,${OPD_PROJECT}/phase3ab_length384/20261209T125827Z-gsm8k/failures.csv
+4 extension,zero recorded failures,formal rows,阶段失败表只有表头。,${OPD_PROJECT}/phase4_generalization/20261209T131837Z-svamp384/failures.csv
+5,not_executed_sealed,500 GSM8K,解封需要后续单独决定，本轮没有取得该授权。完成度 0/500，得分 NA。,${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv
+5,recovered: dependency selection,first unpacked replay,系统 Python 的 NumPy 位于用户 site；首次隔离校验先通过成员哈希，随后导入 NumPy 失败。改用原项目环境的 Python 3.12 与 NumPy 2.2.6 运行同一离线脚本。,Phase 5 first_zip_replay.log / archive_verification.json

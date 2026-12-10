@@ -1,0 +1,15 @@
+{
+  "unique_answers": 10400,
+  "gsm8k_dev": 4600,
+  "svamp_seen": 3200,
+  "svamp_new": 2600,
+  "recomputed_answer_scorer_decisions": 20800,
+  "saved_decision_or_extraction_mismatches": 0,
+  "p2_metric_rows_checked": 46,
+  "p3_metric_rows_checked": 34,
+  "p4_metric_rows_checked": 90,
+  "paired_rows_checked": 120,
+  "paired_interval_mismatches": 0,
+  "holdout_observed": 0,
+  "official_test_predictions_read": 0
+}

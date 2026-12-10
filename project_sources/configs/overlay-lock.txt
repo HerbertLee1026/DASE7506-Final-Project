@@ -1,0 +1,11 @@
+accelerate==1.6.0
+dulwich==0.22.8
+einops==0.8.1
+hf-xet==1.8.0
+huggingface_hub==0.36.2
+peft==0.15.2
+pyarrow==20.0.0
+regex==2026.12.2
+safetensors==0.8.0
+tokenizers==0.21.4
+transformers==4.51.3

@@ -1,0 +1,41 @@
+{
+  "student": "${MODEL_ROOT}/Qwen2.5-0.5B-Instruct",
+  "teacher": "${MODEL_ROOT}/Qwen2.5-1.5B-Instruct",
+  "dataset": "${GSM8K_ROOT}",
+  "seed": 43127,
+  "device": 0,
+  "precision": "bfloat16",
+  "attention": "eager",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_targets": [
+    "q_proj",
+    "v_proj"
+  ],
+  "lora_dropout": 0,
+  "lr": 0.0001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-8,
+  "weight_decay": 0,
+  "max_grad_norm": 1,
+  "temperature": 1,
+  "rollout_max": 96,
+  "eval_max": 192,
+  "rollout_refresh_interval": 1,
+  "token_selection": "all_completion_through_first_eos",
+  "loss_type": "reverse_kl",
+  "prompt": "Solve the math problem step by step. End with a separate line in the form #### <number>.",
+  "smoke": {
+    "size": 8,
+    "batch": 4,
+    "validation": 8
+  },
+  "pilot": {
+    "size": 200,
+    "batch": 8,
+    "validation": 32
+  }
+}

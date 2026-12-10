@@ -1,0 +1,17 @@
+{
+  "status": "sealed_not_run",
+  "planned_questions": 500,
+  "observed_questions": 0,
+  "accuracy": null,
+  "lock_sha256": "d585cd0abf3dbd6f2b7a0a371ca3808e2a80b24b13e99a840b3fd96a9b80211f",
+  "policy": "no historical test rescore; independent holdout sealed",
+  "required_decision": "separate future decision for holdout after protocol confirmation",
+  "searched": [
+    "${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/failures.csv",
+    "${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/protocol.lock.yaml",
+    "${OPD_PROJECT}/phase3ab_length384/20261209T125827Z-gsm8k/phase3b_report.md",
+    "${OPD_PROJECT}/phase4_generalization/20261209T131837Z-svamp384/plan.yaml",
+    "${OPD_PROJECT}/phase4_generalization/20261209T131837Z-svamp384/verification.json"
+  ],
+  "official_test": "historical aggregate citation only"
+}

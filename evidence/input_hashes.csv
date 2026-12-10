@@ -1,0 +1,23 @@
+path,sha256,bytes,basis
+${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/config.json,18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45,659,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/generation_config.json,e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6,242,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/merges.txt,599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3,1671839,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/tokenizer.json,c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539,7031645,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/tokenizer_config.json,5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583,7305,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-0.5B-Instruct/vocab.json,ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910,2776833,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/config.json,1ff1cac9b10cbe8f5315d60ca6dbc6adaab2d325c878972dfb8751739c7c8b3a,949,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/generation_config.json,e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6,242,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/merges.txt,599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3,1671839,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/modeling_qwen2.py,12b6757c2792e58883f80a93dca638ccf0a61c5848501d515afc3745de63aaaf,70259,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/tokenizer.json,c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539,7031645,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/tokenizer_config.json,5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583,7305,Phase 2 frozen materials manifest
+${MODEL_ROOT}/Qwen2.5-1.5B-Instruct/vocab.json,ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910,2776833,Phase 2 frozen materials manifest
+${GSM8K_ROOT}/train/data-00000-of-00001.arrow,6146bca074f4c6c5e07de7e96cc968adab3833dbdafeda21830f27558eea3d9b,3965528,Phase 2 frozen materials manifest
+${GSM8K_ROOT}/train/dataset_info.json,06301b14c9df55060f09bf64a827eb62644ddcf0d2113723cb556ee8a4be54ed,1128,Phase 2 frozen materials manifest
+${GSM8K_ROOT}/train/state.json,02ebfe6ec376414f569c4d1474e1dc025fa7a45762751738b93fe94f9b8c9d14,250,Phase 2 frozen materials manifest
+${OPD_PROJECT}/phase4_generalization/20261208T163352Z-svamp/SVAMP.json,5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e,339970,Phase 5 SHA-256
+${OPD_PROJECT}/phase3a/20261207T123632Z-gsm8k/protocol.lock.yaml,d585cd0abf3dbd6f2b7a0a371ca3808e2a80b24b13e99a840b3fd96a9b80211f,22850,Phase 5 SHA-256
+${OPD_PROJECT}/phase4_generalization/20261209T131837Z-svamp384/lock.json,ad24a74d73202e88d91b97a6dbbfe65c5116670084051770800498dd1c2642a0,18606,Phase 5 SHA-256
+${OPD_PROJECT}/phase4_generalization/20261208T163352Z-svamp/lock.json,2d983018479abe0e15da63a72e1d38e086fc547c3045ea4dd16d91444a48c535,7213,Phase 5 SHA-256
+${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/config.json,f3ccaba948e8563f2c84c2dba7bbf333809f3d0ea1bb7eb0901f925cada2c30a,5061,Phase 5 SHA-256
+${OPD_PROJECT}/phase2_length384/20261209T091620Z-gsm8k/split.json,7d30733eb300b1a787725c146ac4b323a8e9f0a29f160b88184533c0c0ea5816,49515,Phase 5 SHA-256
